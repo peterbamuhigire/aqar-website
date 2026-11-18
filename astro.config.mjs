@@ -8,6 +8,8 @@ export default defineConfig({
   site: 'https://aqarproperty.co.uk',
   trailingSlash: 'always',
   integrations: [sitemap({
+    // The root URL is a noindex language redirect; list only the canonical /en/ and /fr/ pages.
+    filter: (page) => page !== 'https://aqarproperty.co.uk/',
     i18n: {
       defaultLocale: 'en',
       locales: {

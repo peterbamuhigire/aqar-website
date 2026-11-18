@@ -1,6 +1,6 @@
 ---
 import type { Language } from '../../utils/i18n';
-import { getLocalizedPath } from '../../utils/i18n';
+import { getLocalizedPath, formatDate } from '../../utils/i18n';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import CtaBanner from '../../components/CtaBanner.astro';
@@ -16,29 +16,35 @@ interface Props {
   image: ImageMetadata;
   pageKey: string;
   dateModified?: string;
+  /** Shorter search title when the article title is too long for results pages. */
+  seoTitle?: string;
+  /** Search snippet when the visible excerpt is too long. */
+  metaDescription?: string;
 }
 
-const { lang, title, excerpt, author, date, content, image, pageKey, dateModified } = Astro.props;
+const { lang, title, excerpt, author, date, content, image, pageKey, dateModified, seoTitle, metaDescription } = Astro.props;
 
 const labels = {
   en: {
     backToBlog: 'Back to Blog',
     by: 'By',
     published: 'Published',
+    updated: 'Updated',
   },
   fr: {
     backToBlog: 'Retour au Blog',
     by: 'Par',
     published: 'Publi\u00e9 le',
+    updated: 'Mis \u00e0 jour le',
   },
 };
 
 const t = labels[lang];
 const blogUrl = getLocalizedPath('blog', lang);
-const pageTitle = `${title} | AQAR Blog`;
+const pageTitle = `${seoTitle ?? title} | AQAR Blog`;
 ---
 
-<BaseLayout lang={lang} title={pageTitle} description={excerpt} pageKey={pageKey} ogImage={image.src} articleData={{ title, excerpt, author, date, image: image.src, dateModified }}>
+<BaseLayout lang={lang} title={pageTitle} description={metaDescription ?? excerpt} pageKey={pageKey} ogImage={image.src} articleData={{ title, excerpt, author, date, image: image.src, dateModified }}>
   <!-- Hero -->
   <Hero lang={lang} title={title} subtitle={excerpt} bgImage={image} />
 
@@ -46,7 +52,7 @@ const pageTitle = `${title} | AQAR Blog`;
   <section class="bg-surface py-16">
     <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
       <!-- Meta -->
-      <div class="animate-on-scroll flex flex-wrap items-center gap-4 text-sm text-neutral-500 mb-10 pb-6 border-b border-neutral-200">
+      <div class="animate-on-scroll flex flex-wrap items-center gap-4 text-sm text-neutral-600 mb-10 pb-6 border-b border-neutral-200">
         <a
           href={blogUrl}
           class="inline-flex items-center gap-1 text-primary-600 hover:text-primary-800 font-semibold transition-colors duration-200"
@@ -59,7 +65,13 @@ const pageTitle = `${title} | AQAR Blog`;
         <span class="text-neutral-300">|</span>
         <span>{t.by} <strong class="text-neutral-700">{author}</strong></span>
         <span class="text-neutral-300">|</span>
-        <span>{t.published} {date}</span>
+        <span>{t.published} <time datetime={date}>{formatDate(date, lang)}</time></span>
+        {dateModified && dateModified !== date && (
+          <>
+            <span class="text-neutral-300">|</span>
+            <span>{t.updated} <time datetime={dateModified}>{formatDate(dateModified, lang)}</time></span>
+          </>
+        )}
       </div>
 
       <!-- Prose content -->

@@ -64,3 +64,13 @@ export function getAlternateLang(lang: Language): Language {
 export function isValidLang(lang: string): lang is Language {
   return languages.includes(lang as Language);
 }
+
+/** Format an ISO date (YYYY-MM-DD) for display, e.g. "21 May 2025" / "21 mai 2025". */
+export function formatDate(iso: string, lang: Language): string {
+  return new Intl.DateTimeFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(`${iso}T00:00:00Z`));
+}
