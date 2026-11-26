@@ -305,7 +305,7 @@ try {
         <!-- Footer -->
         <div style="border-top:1px solid #e0e0dd;padding:16px 24px;text-align:center;">
           <p style="margin:0;font-size:11px;color:#a0a09b;">{$noReply}</p>
-          <p style="margin:8px 0 0;font-size:11px;color:#a0a09b;">AQAR Property Management &middot; Bukoto, Kampala, Uganda</p>
+          <p style="margin:8px 0 0;font-size:11px;color:#a0a09b;">AQAR Property Management &middot; Salaama Road, Munyonyo, P.O Box 117385, Kampala, Uganda</p>
         </div>
       </div>
     </body>

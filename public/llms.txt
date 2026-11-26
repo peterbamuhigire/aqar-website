@@ -22,9 +22,9 @@ AQAR uses company isolation, role-based access, audit trails, document access co
 
 ## Contact Facts
 - Company: AQAR Property Management / Chwezi Core Systems
-- Location: Sserumaga Road, Bukoto, Kampala, Uganda
-- Phone: +256 784 464178
-- Alternative: +256 741 430561
+- Location: Salaama Road, Munyonyo, P.O Box 117385, Kampala, Uganda
+- Phone: +256 414 676030
+- WhatsApp: +256 784 464178
 - Email: info@aqarproperty.co.uk
 - Demo: https://property.chwezi.co.za
 
