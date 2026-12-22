@@ -78,7 +78,9 @@ if (!empty($data['website'])) {
 if (isset($data['_loaded_at'])) {
     $elapsed = time() - (int) $data['_loaded_at'];
     if ($elapsed < 3) {
-        silentReject($lang, $messages);
+        jsonResponse(429, false, $lang === 'fr'
+            ? 'Veuillez patienter quelques secondes avant de réessayer.'
+            : 'Please wait a few seconds and try again.');
     }
 }
 
@@ -140,7 +142,7 @@ $email = trim($data['email'] ?? '');
 $phone = trim($data['phone'] ?? '');
 $message = trim($data['message'] ?? '');
 
-if (strlen($name) < 2 || strlen($name) > 200) {
+if (mb_strlen($name, 'UTF-8') < 2 || mb_strlen($name, 'UTF-8') > 200) {
     $errors[] = [
         'field' => 'name',
         'message' => $lang === 'en' ? 'Name must be between 2 and 200 characters.' : 'Le nom doit contenir entre 2 et 200 caractères.',
@@ -161,7 +163,7 @@ if ($phone !== '' && !preg_match('/^[\+\d\s\-\(\)]{7,20}$/', $phone)) {
     ];
 }
 
-if (strlen($message) < 10 || strlen($message) > 5000) {
+if (mb_strlen($message, 'UTF-8') < 10 || mb_strlen($message, 'UTF-8') > 5000) {
     $errors[] = [
         'field' => 'message',
         'message' => $lang === 'en' ? 'Message must be between 10 and 5000 characters.' : 'Le message doit contenir entre 10 et 5000 caractères.',
@@ -250,6 +252,13 @@ try {
 
     $adminMail->AltBody = "New enquiry from {$name} ({$email})\nPhone: {$phoneDisplay}\n\nMessage:\n{$message}";
     $adminMail->send();
+} catch (Exception $e) {
+    error_log('AQAR Contact Form Error: ' . $e->getMessage());
+    jsonResponse(500, false, $msg['server_error']);
+}
+
+// The enquiry has been accepted. A failed acknowledgement must not trigger a duplicate enquiry.
+try {
 
     // --- User confirmation ---
     $userMail = new PHPMailer(true);
@@ -314,10 +323,8 @@ try {
 
     $userMail->AltBody = "{$greeting}\n\n{$thankYou}\n\n— {$teamSign}";
     $userMail->send();
-
-    jsonResponse(200, true, $msg['success']);
-
 } catch (Exception $e) {
-    error_log('AQAR Contact Form Error: ' . $e->getMessage());
-    jsonResponse(500, false, $msg['server_error']);
+    error_log('AQAR acknowledgement failed: ' . $e->getMessage());
 }
+
+jsonResponse(200, true, $msg['success']);

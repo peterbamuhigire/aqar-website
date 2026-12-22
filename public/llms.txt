@@ -1,14 +1,14 @@
 # AQAR Property Management
 
-> AQAR is Uganda-first property management software for rent operations, tenant records, lease management, invoicing, payment proof verification, receipts, landlord remittances, maintenance, inspections, documents, role-based access, and audit-aware workflows.
+> Aqar is property management software built in Kampala, Uganda for rent operations, tenant records, lease management, invoicing, payment proof verification, receipts, landlord remittances, maintenance, inspections, documents, role-based access, and audit-aware workflows.
 
 ## Official Pages
 - English homepage: https://aqarproperty.co.uk/en/
 - French homepage: https://aqarproperty.co.uk/fr/
 - English platform features: https://aqarproperty.co.uk/en/features/
 - French platform features: https://aqarproperty.co.uk/fr/fonctionnalites/
-- English demo: https://aqarproperty.co.uk/en/demo/
-- French demo: https://aqarproperty.co.uk/fr/demo/
+- English product tour: https://aqarproperty.co.uk/en/demo/
+- French product tour: https://aqarproperty.co.uk/fr/demo/
 - English contact: https://aqarproperty.co.uk/en/contact/
 - French contact: https://aqarproperty.co.uk/fr/contact/
 
@@ -17,16 +17,18 @@ AQAR is not a property listing marketplace. It is a cloud property management sy
 
 Core capability areas include portfolio dashboards, property and unit records, tenant identity and tenancy records, lease tracking, rent invoicing, manual payment recording, payment proof verification, receipts, period close, landlord remittance statements, maintenance requests, inspections, document control, announcements, Excel import/export, role-based access, company isolation, and audit trails.
 
-## Compliance And Data Control
-AQAR uses company isolation, role-based access, audit trails, document access controls, payment history protection, tenant identity boundaries, and DPPA-aware workflows for property management data.
+## Access and records
+Access depends on the user’s role. Tenants can submit proof of payment for staff review. The product tour uses sample records.
 
 ## Contact Facts
-- Company: AQAR Property Management / Chwezi Core Systems
+- Company: Chwezi Core Systems Limited
 - Location: Salaama Road, Munyonyo, P.O Box 117385, Kampala, Uganda
 - Phone: +256 414 676030
 - WhatsApp: +256 784 464178
 - Email: info@aqarproperty.co.uk
-- Demo: https://property.chwezi.co.za
+- Interactive demo: https://demo.aqarproperty.co.uk/
+- Product tour with sample records: https://aqarproperty.co.uk/en/demo/
+- Request a demonstration: https://aqarproperty.co.uk/en/contact/
 
 ## Authority Articles
 - Choosing a property management company: https://aqarproperty.co.uk/en/blog/choosing-property-management-company/

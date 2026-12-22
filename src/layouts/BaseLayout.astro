@@ -2,6 +2,7 @@
 import type { Language } from '../utils/i18n';
 import { getHrefLangPath, ogLocales, languages } from '../utils/i18n';
 import '../styles/global.css';
+import '../styles/site.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
@@ -26,19 +27,19 @@ const { lang, title, description, ogImage, pageKey, articleData, extraSchemas = 
 
 const siteUrl = 'https://aqarproperty.co.uk';
 const canonicalUrl = new URL(getHrefLangPath(lang, pageKey), siteUrl).href;
-const ogImageUrl = ogImage ? new URL(ogImage, siteUrl).href : new URL('/og-default.jpg', siteUrl).href;
+const ogImageUrl = ogImage ? new URL(ogImage, siteUrl).href : new URL(lang === 'fr' ? '/og-fr.jpg' : '/og-default.jpg', siteUrl).href;
 const locale = lang === 'en' ? 'en-GB' : 'fr-FR';
 
 const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: 'AQAR Property Management',
+  name: 'Aqar Property Management',
   alternateName: 'Aqar',
   url: siteUrl,
   logo: `${siteUrl}/favicon.svg`,
   description: lang === 'en'
-    ? 'Uganda-first property management software for rent operations, tenant self-service, landlord reporting, maintenance, inspections, documents, and compliance-aware workflows.'
-    : 'Logiciel de gestion immobilière pour les opérations locatives, le self-service locataire, les rapports propriétaires, la maintenance, les inspections, les documents et les processus sensibles à la conformité.',
+    ? 'Property management software for landlords and agencies in Uganda, developed by Chwezi Core Systems Limited.'
+    : 'Logiciel de gestion locative pour les propriétaires et les agences en Ouganda, développé par Chwezi Core Systems Limited.',
   contactPoint: {
     '@type': 'ContactPoint',
     telephone: '+256414676030',
@@ -57,7 +58,7 @@ const organizationSchema = {
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: 'AQAR Property Management',
+  name: 'Aqar Property Management',
   url: siteUrl,
   inLanguage: locale,
 };
@@ -65,7 +66,7 @@ const websiteSchema = {
 const softwareSchema = {
   '@context': 'https://schema.org',
   '@type': ['SoftwareApplication', 'WebApplication'],
-  name: 'AQAR Property Management',
+  name: 'Aqar Property Management',
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web browser',
   description: lang === 'en'
@@ -88,7 +89,7 @@ const softwareSchema = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#1A1F2E" />
+    <meta name="theme-color" content="#103d39" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -132,7 +133,7 @@ const softwareSchema = {
         },
         publisher: {
           '@type': 'Organization',
-          name: 'AQAR Property Management',
+          name: 'Aqar Property Management',
           logo: {
             '@type': 'ImageObject',
             url: `${siteUrl}/favicon.svg`,
@@ -156,9 +157,15 @@ const softwareSchema = {
             name: lang === 'en' ? 'Home' : 'Accueil',
             item: new URL(`/${lang}/`, siteUrl).href,
           },
-          {
+          ...(articleData ? [{
             '@type': 'ListItem',
             position: 2,
+            name: 'Guides',
+            item: new URL(getHrefLangPath(lang, 'blog'), siteUrl).href,
+          }] : []),
+          {
+            '@type': 'ListItem',
+            position: articleData ? 3 : 2,
             name: title.split(' | ')[0].split(' - ')[0],
             item: canonicalUrl,
           },
@@ -170,18 +177,14 @@ const softwareSchema = {
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     ))}
   </head>
-  <body class="bg-surface text-neutral-800 font-body min-h-screen flex flex-col">
+  <body class="font-body min-h-screen flex flex-col">
     <Header lang={lang} />
     <main id="main-content" class="flex-1">
       <slot />
     </main>
     <Footer lang={lang} />
 
-    <script>
-      import Alpine from 'alpinejs';
-      window.Alpine = Alpine;
-      Alpine.start();
-    </script>
+
 
   </body>
 </html>

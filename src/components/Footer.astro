@@ -1,129 +1,32 @@
-﻿---
-import ChweziPolicyLinks from "./ChweziPolicyLinks.astro";
-import type { Language } from '../utils/i18n';
-import { getLocalizedPath } from '../utils/i18n';
-import { Image } from 'astro:assets';
-import coreLogo from '../assets/images/CoreLogoLightEdition.png';
-
-interface Props {
-  lang: Language;
-}
-
-const { lang } = Astro.props;
-
-const descriptions = {
-  en: 'Uganda-first property management software for rent operations, landlord reporting, maintenance, documents, and tenant workflows.',
-  fr: 'Logiciel de gestion immobilière pour loyers, rapports propriétaires, maintenance, documents et workflows locataires.',
-};
-
-const navLabels = {
-  en: {
-    navTitle: 'Navigation',
-    home: 'Home',
-    features: 'Features',
-    about: 'About',
-    blog: 'Blog',
-    contact: 'Contact',
-    terms: 'Terms',
-    privacy: 'Privacy',
-  },
-  fr: {
-    navTitle: 'Navigation',
-    home: 'Accueil',
-    features: 'Fonctionnalit\u00e9s',
-    about: '\u00c0 propos',
-    blog: 'Blog',
-    contact: 'Contact',
-    terms: 'Conditions',
-    privacy: 'Confidentialit\u00e9',
-  },
-};
-
-const contactLabels = {
-  en: { title: 'Contact' },
-  fr: { title: 'Contact' },
-};
-
-const labels = navLabels[lang];
-const contact = contactLabels[lang];
-const year = new Date().getFullYear();
 ---
-
-<footer class="bg-charcoal text-neutral-400">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-      <!-- Brand column -->
+import { getLocalizedPath, type Language } from '../utils/i18n';
+import ChweziPolicyLinks from './ChweziPolicyLinks.astro';
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const links = [
+ ['features',fr ? 'Fonctionnalités' : 'Features'],['demo',fr ? 'Visite guidée' : 'Product tour'],
+ ['blog','Guides'],['about',fr ? 'À propos' : 'About Aqar'],['contact','Contact'],
+ ['terms',fr ? 'Conditions' : 'Terms'],['privacy',fr ? 'Confidentialité' : 'Privacy']
+];
+---
+<footer class="foot">
+  <div class="frame">
+    <div class="foot-top">
       <div>
-        <a href={getLocalizedPath('', lang)} class="inline-block text-2xl font-display font-extrabold tracking-tight text-white mb-4">
-          <span class="text-secondary-500">A</span>QAR
-        </a>
-        <p class="text-sm leading-relaxed max-w-xs">
-          {descriptions[lang]}
-        </p>
+        <a class="brand" href={getLocalizedPath('',lang)}><img src="/favicon.svg" width="36" height="36" alt="" />Aqar</a>
+        <p>© {new Date().getFullYear()} <a href={'https://chwezicore.com/'+lang+'/'}>Chwezi Core Systems Limited</a></p>
+        <p>Salaama Road, Munyonyo<br/>P.O. Box 117385, Kampala, {fr ? 'Ouganda' : 'Uganda'}</p>
       </div>
-
-      <!-- Nav column -->
-      <div>
-        <h3 class="text-sm font-display font-bold text-white uppercase tracking-wider mb-4">
-          {labels.navTitle}
-        </h3>
-        <ul class="space-y-1">
-          <li><a href={getLocalizedPath('', lang)} class="inline-block text-sm py-1.5 hover:text-white transition-colors duration-200">{labels.home}</a></li>
-          <li><a href={getLocalizedPath('features', lang)} class="inline-block text-sm py-1.5 hover:text-white transition-colors duration-200">{labels.features}</a></li>
-          <li><a href={getLocalizedPath('about', lang)} class="inline-block text-sm py-1.5 hover:text-white transition-colors duration-200">{labels.about}</a></li>
-          <li><a href={getLocalizedPath('blog', lang)} class="inline-block text-sm py-1.5 hover:text-white transition-colors duration-200">{labels.blog}</a></li>
-          <li><a href={getLocalizedPath('contact', lang)} class="inline-block text-sm py-1.5 hover:text-white transition-colors duration-200">{labels.contact}</a></li>
-          <li class="pt-2 border-t border-white/10">
-            <a href={getLocalizedPath('terms', lang)} class="inline-block text-sm py-1.5 hover:text-white transition-colors duration-200">{labels.terms}</a>
-          </li>
-          <li>
-            <a href={getLocalizedPath('privacy', lang)} class="inline-block text-sm py-1.5 hover:text-white transition-colors duration-200">{labels.privacy}</a>
-          </li>
-        </ul>
-      </div>
-
-      <!-- Contact column -->
-      <div>
-        <h3 class="text-sm font-display font-bold text-white uppercase tracking-wider mb-4">
-          {contact.title}
-        </h3>
-        <ul class="space-y-2 text-sm">
-          <li>
-            <a href="tel:+256414676030" class="hover:text-white transition-colors duration-200">+256 414 676030</a>
-          </li>
-          <li>
-            <a href="https://wa.me/256784464178" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors duration-200">WhatsApp +256 784 464178</a>
-          </li>
-          <li>
-            <a href="mailto:info@aqarproperty.co.uk" class="hover:text-white transition-colors duration-200">info@aqarproperty.co.uk</a>
-          </li>
-          <li class="leading-relaxed">
-            Salaama Road, Munyonyo,<br />
-            P.O Box 117385,<br />
-            Kampala, Uganda
-          </li>
-        </ul>
-      </div>
+      <nav aria-label={fr ? 'Pied de page' : 'Footer'}>
+        {links.map(([url,label]) => <a href={getLocalizedPath(url,lang)}>{label}</a>)}
+      </nav>
+      <address>
+        <a href="tel:+256414676030">+256 414 676030</a>
+        <a href="https://wa.me/256784464178">WhatsApp +256 784 464178</a>
+        <a href="mailto:info@aqarproperty.co.uk">info@aqarproperty.co.uk</a>
+      </address>
     </div>
+    <ChweziPolicyLinks lang={lang} product="Aqar" />
   </div>
-
-  <!-- Bottom bar -->
-  <div class="border-t border-white/10">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-400">
-      <p>&copy; {year} AQAR Property Management. All rights reserved.</p>
-      <div class="flex items-center gap-2">
-        <span>Powered by</span>
-        <a href="https://chwezi.tech" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:opacity-80 transition-opacity duration-200">
-          <Image src={coreLogo} alt="Chwezi Core Systems" width={80} height={20} class="h-5 w-auto" />
-        </a>
-        <span class="mx-1">&middot;</span>
-        <a href="https://bamuhigire.com" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors duration-200">
-          Peter Bamuhigire
-        </a>
-      </div>
-    </div>
-  </div>
-<ChweziPolicyLinks lang={lang} product="Aqar" />
 </footer>
-
-

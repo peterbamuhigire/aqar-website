@@ -1,412 +1,80 @@
 ---
-import type { Language } from '../../utils/i18n';
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import DemoButton from '../DemoButton.astro';
 import CtaBanner from '../CtaBanner.astro';
-import Lightbox from '../Lightbox.astro';
-import {
-  ArrowRight,
-  BadgeCheck,
-  Building2,
-  ClipboardCheck,
-  FileText,
-  Landmark,
-  LockKeyhole,
-  MessageSquareText,
-  ReceiptText,
-  ShieldCheck,
-  Wrench,
-} from 'lucide-astro';
+import { getLocalizedPath, type Language } from '../../utils/i18n';
+import { tour } from '../../data/tour';
+import city from '../../assets/images/PHOTO-BANK-APARTMENT-QUARTER.jpg';
 
-import heroBg from '../../assets/images/AQAR-PROPERTY-01.jpg';
-import propertyQuarter from '../../assets/images/PHOTO-BANK-APARTMENT-QUARTER.jpg';
-import cityscape from '../../assets/images/PHOTO-BANK-CITYSCAPE.jpg';
-import screenshotProperties from '../../assets/images/SCREENSHOT-PROPERTIES-LIST.jpg';
-import screenshotRent from '../../assets/images/SCREENSHOT-RENT-PAYMENT.jpg';
-import screenshotVacant from '../../assets/images/SCREENSHOT-VACANT-UNITS.jpg';
-import screenshotMaintenance from '../../assets/images/SCREENSHOT-MAINTENANCE-REPORT.jpg';
-import screenshotRemittance from '../../assets/images/SCREENSHOT-MONTHLY-REPORT-REMMITANCE-DETAILS-FOR-LANDLORD-WITH-COMMISION-DUE-TO-COMPANY.jpg';
-import screenshotRoles from '../../assets/images/SCREENSHOT-PERMISSIONS-ROLES-MANAGEMENT-RBAC.jpg';
-
-interface Props {
-  lang: Language;
-}
-
+interface Props { lang: Language }
 const { lang } = Astro.props;
-
-const content = {
-  en: {
-    title: 'Property Management Software for Uganda | AQAR Rent Operations',
-    description: 'Uganda-first property management software for landlords and managers: rent, tenants, invoices, payment proof, maintenance, landlord reports and audit trails.',
-    eyebrow: 'Property management software for Uganda and East Africa',
-    heroTitle: 'Run rent collection, tenants, maintenance, and landlord reports from one system.',
-    heroSubtitle: 'AQAR helps property managers, portfolio landlords, accountants, and tenants run rent collection, payment proof, leases, maintenance, inspections, remittances, and landlord reporting from one cloud platform.',
-    primaryCta: 'Open live demo',
-    secondaryCta: 'Discuss your portfolio',
-    demoNote: 'No installation. Browser-based demo with real product screens.',
-    proof: [
-      { value: 'UG-first', label: 'rent operations built around Uganda workflows' },
-      { value: 'Since 2018', label: 'company history recorded in the project profile' },
-      { value: 'EN + FR', label: 'English and French site content' },
-      { value: 'Live demo', label: 'browser-based product screens to explore' },
-    ],
-    answerTitle: 'What is AQAR?',
-    answer: 'AQAR is cloud property management software for rental operations. It gives property managers and landlords a structured system for properties, units, tenants, leases, rent invoices, payment proof verification, receipts, maintenance requests, inspections, landlord remittance statements, documents, and role-based access.',
-    painTitle: 'Why property managers outgrow spreadsheets',
-    pains: [
-      'Payment screenshots arrive through WhatsApp and staff still have to match them to tenants, units, and invoices.',
-      'Landlord reports take too long to prepare, which creates follow-up calls, trust issues, and repeated explanations.',
-      'Maintenance requests, inspection photos, lease files, and receipts get scattered across phones, paper folders, and email threads.',
-      'Managers need to know what needs action today, not just browse another table of records.',
-    ],
-    systemTitle: 'Daily property management, organized by workflow',
-    systemIntro: 'Aqar connects the work your team handles every month: billing tenants, verifying payments, following up arrears, resolving maintenance, closing periods, and reporting to landlords.',
-    modules: [
-      { title: 'Command centre', desc: 'Portfolio health, occupancy, arrears, lease expiries, unverified payments, maintenance queues, and manager actions in one dashboard.', icon: Building2 },
-      { title: 'Rent and payments', desc: 'Generate invoices, record payments, verify tenant proof, issue receipts, track arrears, and keep balances explainable.', icon: ReceiptText },
-      { title: 'Landlord remittances', desc: 'Close periods with commissions, deductions, landlord statements, remittance status, and downloadable financial outputs.', icon: Landmark },
-      { title: 'Maintenance and inspections', desc: 'Capture requests, photos, assignments, costs, status changes, inspection checklists, and evidence-backed reports.', icon: Wrench },
-      { title: 'Documents and notices', desc: 'Keep leases, receipts, statements, inspection documents, notices, and entity-linked files controlled and searchable.', icon: FileText },
-      { title: 'Roles and audit trails', desc: 'Use role-based access, company isolation, support controls, and activity history for sensitive financial and tenant actions.', icon: ShieldCheck },
-    ],
-    workflowsTitle: 'Built around the work your team repeats every month',
-    workflows: [
-      { step: '01', title: 'Set up the portfolio', desc: 'Import properties, units, landlords, tenants, leases, rent amounts, deposits, documents, and opening balances.' },
-      { step: '02', title: 'Run monthly billing', desc: 'Generate rent invoices, send approved reminders, track unpaid balances, and keep communication tied to each tenancy.' },
-      { step: '03', title: 'Verify collections', desc: 'Move payment proof from chat threads into a review queue where accountants can verify, reject, receipt, and allocate.' },
-      { step: '04', title: 'Report and remit', desc: 'Produce landlord statements, remittance summaries, deductions, arrears views, maintenance costs, and clear downloadable reports.' },
-    ],
-    proofTitle: 'Product screens',
-    proofIntro: 'Review the main work areas in AQAR: dashboards, payment records, vacancy views, maintenance reports, role management, and landlord remittance outputs.',
-    screenshotCards: [
-      { title: 'Portfolio dashboard', desc: 'Properties, occupancy, status, and portfolio visibility for managers.', image: screenshotProperties },
-      { title: 'Rent payment records', desc: 'Track rent payments, references, balances, and collection activity.', image: screenshotRent },
-      { title: 'Vacancy control', desc: 'Know which units are vacant, occupied, due, or needing action.', image: screenshotVacant },
-      { title: 'Maintenance reports', desc: 'Review requests, costs, status, and maintenance evidence.', image: screenshotMaintenance },
-    ],
-    complianceTitle: 'Data control for property operations',
-    complianceIntro: 'AQAR keeps tenant, payment, lease, document, and maintenance records inside controlled company workflows with role-based access, audit history, and DPPA-aware data handling.',
-    compliance: [
-      { title: 'Company isolation', desc: 'Operational data belongs to the subscriber company. Cross-company tenant rental history is not exposed.' },
-      { title: 'Global tenant identity boundary', desc: 'Tenant identity can reduce duplicate records while keeping tenancy-specific data private.' },
-      { title: 'Auditable sensitive actions', desc: 'Payments, remittances, role changes, document access, identity linking, and support activity need a traceable record.' },
-      { title: 'DPPA-aware workflows', desc: 'The product model supports notices, data subject requests, retention handling, breach records, and DPO review.' },
-    ],
-    fitTitle: 'Who AQAR is for',
-    fit: [
-      'Property management firms that need consistent reporting across many landlords and units.',
-      'Portfolio landlords who want visibility without depending on weekly phone calls.',
-      'Accountants who need receipts, balances, verification queues, remittances, and audit trails.',
-      'Tenants who need balances, receipts, maintenance requests, notices, and documents in one place.',
-    ],
-    faqTitle: 'Property management software questions',
-    faqs: [
-      { q: 'Is AQAR a property listing marketplace?', a: 'No. AQAR is not positioned as a real estate marketplace. It is property management software for rent operations after properties, landlords, units, tenants, and leases already need to be managed.' },
-      { q: 'Can AQAR replace Excel for property managers?', a: 'Yes. Aqar replaces scattered sheets with workflow queues, tenant records, rent invoices, payment proof verification, receipts, landlord reports, remittances, maintenance records, documents, and audit history.' },
-      { q: 'Does AQAR support payment tracking?', a: 'Yes. AQAR supports rent invoices, manual payment records, tenant payment proof, verification workflows, receipts, balances, arrears, and landlord remittance reporting.' },
-      { q: 'How does AQAR handle sensitive tenant and payment data?', a: 'AQAR is designed with company isolation, role-based access, audit trails, document controls, and DPPA-aware workflows for tenant, payment, lease, and maintenance records.' },
-      { q: 'Can I try AQAR without installing software?', a: 'Yes. AQAR is browser-based, and the live demo can be opened without local installation.' },
-    ],
-  },
-  fr: {
-    title: 'Logiciel de gestion immobilière en Ouganda | AQAR',
-    description: 'Logiciel de gestion immobilière pour propriétaires et sociétés de gestion : loyers, locataires, factures, preuves de paiement, maintenance et rapports.',
-    eyebrow: 'Logiciel de gestion immobilière pour l’Ouganda et l’Afrique de l’Est',
-    heroTitle: 'Remplacez Excel et WhatsApp par un vrai système d’opérations locatives.',
-    heroSubtitle: 'AQAR aide les gestionnaires immobiliers, propriétaires de portefeuille, comptables et locataires à gérer loyers, preuves de paiement, baux, maintenance, inspections, versements et rapports propriétaires depuis une plateforme cloud.',
-    primaryCta: 'Ouvrir la démo',
-    secondaryCta: 'Parler de votre portefeuille',
-    demoNote: 'Aucune installation. Démo web avec de vrais écrans produit.',
-    proof: [
-      { value: 'UG-first', label: 'opérations locatives pensées pour l’Ouganda' },
-      { value: 'Depuis 2018', label: 'historique de la société indiqué dans le profil' },
-      { value: 'EN + FR', label: 'contenu du site en anglais et en français' },
-      { value: 'Démo en ligne', label: 'écrans produit accessibles dans le navigateur' },
-    ],
-    answerTitle: 'Qu’est-ce qu’AQAR ?',
-    answer: 'AQAR est un logiciel cloud de gestion immobilière pour les opérations locatives. Il donne aux gestionnaires et propriétaires un système structuré pour biens, unités, locataires, baux, factures de loyer, vérification des preuves de paiement, reçus, maintenance, inspections, versements aux propriétaires, documents et accès par rôle.',
-    painTitle: 'Pourquoi les gestionnaires dépassent les tableurs',
-    pains: [
-      'Les captures de paiement arrivent sur WhatsApp et l’équipe doit encore les associer aux locataires, unités et factures.',
-      'Les rapports propriétaires prennent trop de temps et provoquent appels de suivi, doutes et explications répétées.',
-      'Demandes de maintenance, photos d’inspection, baux et reçus se dispersent entre téléphones, dossiers papier et e-mails.',
-      'Les gestionnaires doivent savoir quoi traiter aujourd’hui, pas seulement consulter une autre table de données.',
-    ],
-    systemTitle: 'La gestion quotidienne organisée par workflow',
-    systemIntro: 'Aqar relie le travail mensuel de votre équipe : facturer les locataires, vérifier les paiements, suivre les arriérés, traiter la maintenance, clôturer les périodes et reporter aux propriétaires.',
-    modules: [
-      { title: 'Centre de commande', desc: 'Santé du portefeuille, occupation, arriérés, expirations de bail, paiements non vérifiés, maintenance et actions du gestionnaire.', icon: Building2 },
-      { title: 'Loyers et paiements', desc: 'Générez factures, enregistrez paiements, vérifiez les preuves, émettez reçus et gardez des soldes explicables.', icon: ReceiptText },
-      { title: 'Versements propriétaires', desc: 'Clôturez les périodes avec commissions, déductions, relevés propriétaires, statut de versement et sorties financières.', icon: Landmark },
-      { title: 'Maintenance et inspections', desc: 'Capturez demandes, photos, affectations, coûts, statuts, checklists et rapports appuyés par des preuves.', icon: Wrench },
-      { title: 'Documents et avis', desc: 'Gardez baux, reçus, relevés, rapports d’inspection, avis et fichiers liés aux entités sous contrôle.', icon: FileText },
-      { title: 'Rôles et audits', desc: 'Utilisez accès par rôle, isolation par société, contrôles support et historique pour les actions sensibles.', icon: ShieldCheck },
-    ],
-    workflowsTitle: 'Conçu autour du travail répété chaque mois',
-    workflows: [
-      { step: '01', title: 'Configurer le portefeuille', desc: 'Importer biens, unités, propriétaires, locataires, baux, loyers, cautions, documents et soldes initiaux.' },
-      { step: '02', title: 'Lancer la facturation', desc: 'Générer factures, envoyer rappels approuvés, suivre soldes impayés et rattacher la communication au bail.' },
-      { step: '03', title: 'Vérifier les encaissements', desc: 'Sortir les preuves de paiement des discussions et les traiter dans une file de vérification comptable.' },
-      { step: '04', title: 'Reporter et verser', desc: 'Produire relevés propriétaires, résumés de versement, déductions, arriérés, coûts maintenance et rapports téléchargeables.' },
-    ],
-    proofTitle: 'Écrans produit',
-    proofIntro: 'Parcourez les principaux espaces de travail dans AQAR : tableaux de bord, paiements, vacances, maintenance, rôles et sorties de versement propriétaire.',
-    screenshotCards: [
-      { title: 'Tableau de bord portefeuille', desc: 'Biens, occupation, statut et visibilité pour les gestionnaires.', image: screenshotProperties },
-      { title: 'Paiements de loyer', desc: 'Suivez paiements, références, soldes et activité de collecte.', image: screenshotRent },
-      { title: 'Contrôle des vacances', desc: 'Identifiez les unités vacantes, occupées, dues ou à traiter.', image: screenshotVacant },
-      { title: 'Rapports maintenance', desc: 'Consultez demandes, coûts, statuts et preuves de maintenance.', image: screenshotMaintenance },
-    ],
-    complianceTitle: 'Contrôle des données pour les opérations immobilières',
-    complianceIntro: 'AQAR garde les dossiers locataires, paiements, baux, documents et maintenance dans des workflows contrôlés par société, avec accès par rôle, historique d’audit et traitement DPPA-aware.',
-    compliance: [
-      { title: 'Isolation par société', desc: 'Les données opérationnelles appartiennent à la société abonnée. L’historique locatif inter-sociétés n’est pas exposé.' },
-      { title: 'Limite identité locataire', desc: 'L’identité globale peut réduire les doublons tout en gardant privées les données propres à chaque bail.' },
-      { title: 'Actions sensibles auditables', desc: 'Paiements, versements, rôles, documents, liaison identité et support doivent laisser une trace.' },
-      { title: 'Workflows DPPA-aware', desc: 'Le modèle supporte avis, demandes de droits, rétention, dossiers de violation et revue DPO.' },
-    ],
-    fitTitle: 'Pour qui AQAR est fait',
-    fit: [
-      'Sociétés de gestion qui veulent un reporting cohérent entre plusieurs propriétaires et unités.',
-      'Propriétaires de portefeuille qui veulent de la visibilité sans appels hebdomadaires.',
-      'Comptables qui ont besoin de reçus, soldes, vérification, versements et audit.',
-      'Locataires qui veulent soldes, reçus, maintenance, avis et documents au même endroit.',
-    ],
-    faqTitle: 'Questions sur le logiciel de gestion immobilière',
-    faqs: [
-      { q: 'AQAR est-il une place de marché immobilière ?', a: 'Non. AQAR n’est pas positionné comme un portail d’annonces. C’est un logiciel de gestion immobilière pour les opérations locatives après qu’il faut gérer biens, propriétaires, unités, locataires et baux.' },
-      { q: 'AQAR peut-il remplacer Excel ?', a: 'Oui. Aqar remplace les feuilles dispersées par des files de travail, dossiers locataires, factures, vérification de paiement, reçus, rapports, versements, maintenance, documents et historique.' },
-      { q: 'AQAR gère-t-il le suivi des paiements ?', a: 'Oui. AQAR gère factures de loyer, enregistrements de paiement, preuves locataires, vérification, reçus, soldes, arriérés et rapports de versement propriétaire.' },
-      { q: 'Comment AQAR protège-t-il les données sensibles ?', a: 'AQAR est conçu avec isolation par société, accès par rôle, journaux d’audit, contrôles documentaires et workflows DPPA-aware pour les dossiers locataires, paiements, baux et maintenance.' },
-      { q: 'Puis-je essayer AQAR sans installation ?', a: 'Oui. AQAR est basé sur navigateur et la démo en ligne peut être ouverte sans installation locale.' },
-    ],
-  },
-};
-
-const c = content[lang];
-
+const fr = lang === 'fr';
+const path = (key: string) => getLocalizedPath(key,lang);
+const questions = fr ? [
+  ['Puis-je gérer mes propres logements ?', 'Oui. Regroupez vos biens, consultez les baux et suivez les loyers par logement. Si votre agence gère aussi des biens pour des tiers, elle peut préparer un décompte pour chaque propriétaire.'],
+  ['Comment vérifier un paiement par mobile money ?', 'Le locataire envoie un justificatif. Votre équipe compare la référence et le montant au relevé avant de valider le paiement et de délivrer le reçu.'],
+  ['Que voit un locataire ?', 'Dans son espace, le locataire retrouve ses factures et ses reçus, envoie un justificatif et suit ses demandes de réparation.'],
+  ['Comment obtenir un tarif ?', 'Indiquez le nombre de locaux, les personnes qui utiliseront Aqar et les données à reprendre. L’équipe de Kampala vous proposera un devis adapté.']
+] : [
+  ['Can I use Aqar for properties I own?', 'Yes. Group your buildings, see the current leases and track rent by unit. If you also manage properties for other owners, you can prepare a separate statement for each landlord.'],
+  ['How does mobile money verification work?', 'A tenant submits proof of payment. Your team checks the reference and amount against your records before confirming the payment and issuing a receipt.'],
+  ['What can a tenant see?', 'Tenants can check their own invoices and receipts, submit payment proof and follow repair requests from their portal.'],
+  ['How do I get a price?', 'Tell the Kampala team how many units you manage, who needs access and which records you want to bring across. They can prepare a quote for your portfolio.']
+];
+const title = fr ? 'Logiciel de gestion locative en Ouganda | Aqar' : 'Property Management Software in Uganda | Aqar';
+const description = fr ? 'Gérez les loyers, les baux, les travaux et les décomptes des propriétaires avec Aqar. Découvrez le logiciel sur six écrans de démonstration.' : 'Track rent, leases, arrears, repairs and landlord statements with Aqar. Explore six screens from a sample rental portfolio in Uganda.';
 ---
-
-<BaseLayout lang={lang} title={c.title} description={c.description} pageKey="">
-  <Lightbox />
-
-  <section class="relative overflow-hidden bg-charcoal">
-    <Image src={heroBg} alt="" loading="eager" class="absolute inset-0 h-full w-full object-cover opacity-35" widths={[640, 1024, 1536, 2048]} sizes="100vw" />
-    <div class="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/88 to-charcoal/55"></div>
-    <div class="relative mx-auto grid min-h-[calc(100vh-4rem)] max-w-7xl grid-cols-1 items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_0.92fr] lg:px-8">
-      <div class="max-w-3xl">
-        <p class="animate-on-scroll text-sm font-bold uppercase tracking-[0.18em] text-secondary-400">{c.eyebrow}</p>
-        <h1 class="animate-on-scroll stagger-1 mt-5 font-display text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">
-          {c.heroTitle}
-        </h1>
-        <p class="animate-on-scroll stagger-2 mt-6 max-w-2xl text-lg leading-relaxed text-neutral-200 sm:text-xl">
-          {c.heroSubtitle}
-        </p>
-        <div class="animate-on-scroll stagger-3 mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href="https://property.chwezi.co.za" target="_blank" rel="noopener noreferrer" class="btn inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-secondary-500 px-7 py-3.5 text-base font-bold text-charcoal hover:bg-secondary-600">
-            {c.primaryCta}
-            <ArrowRight class="h-5 w-5" />
-          </a>
-          <a href="https://wa.me/256784464178" target="_blank" rel="noopener noreferrer" class="btn inline-flex min-h-[48px] items-center justify-center rounded-lg border border-white/25 bg-white/10 px-7 py-3.5 text-base font-bold text-white hover:bg-white/15">
-            {c.secondaryCta}
-          </a>
+<BaseLayout lang={lang} title={title} description={description} pageKey="" extraSchemas={[{
+  '@context':'https://schema.org', '@type':'FAQPage',
+  mainEntity:questions.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))
+}]}>
+  <section class="opening">
+    <div class="frame">
+      <div class="pitch">
+        <h1>{fr ? 'Qui a payé ?' : 'See who’s paid.'} <em>{fr ? 'Qui relancer ?' : 'Know what’s due.'}</em></h1>
+        <p class="deck">{fr ? 'Aqar aide les propriétaires et les agences en Ouganda à suivre les loyers, les baux et les réparations de chaque logement et à préparer les décomptes mensuels.' : 'Property management software for landlords and agencies in Uganda. Track rent, leases and repairs for each unit, then prepare the monthly landlord statement.'}</p>
+        <div class="actions">
+          <DemoButton />
+          <a class="text-link" href={path('demo')}>{fr ? 'Visite guidée' : 'Product tour'}</a>
         </div>
-        <p class="animate-on-scroll stagger-4 mt-4 text-sm text-neutral-300">{c.demoNote}</p>
       </div>
-
-      <div class="animate-on-scroll stagger-2">
-        <div class="relative mx-auto max-w-2xl">
-          <div class="absolute -left-5 -top-5 hidden rounded-lg bg-white p-4 shadow-xl sm:block">
-            <div class="flex items-center gap-3">
-              <div class="flex h-10 w-10 items-center justify-center rounded-md bg-success-50 text-success-700"><BadgeCheck class="h-5 w-5" /></div>
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-wide text-neutral-600">{lang === 'fr' ? 'Contrôle du portefeuille' : 'Portfolio control'}</p>
-                <p class="font-display text-lg font-extrabold text-charcoal">{lang === 'fr' ? 'Tableaux de bord en direct' : 'Live dashboards'}</p>
-              </div>
-            </div>
-          </div>
-          <div class="rounded-xl bg-neutral-900 p-2 shadow-2xl">
-            <div class="flex items-center gap-1.5 rounded-t-lg bg-neutral-800 px-3 py-2">
-              <span class="h-2.5 w-2.5 rounded-full bg-red-400"></span>
-              <span class="h-2.5 w-2.5 rounded-full bg-yellow-400"></span>
-              <span class="h-2.5 w-2.5 rounded-full bg-green-400"></span>
-              <span class="ml-3 text-xs text-neutral-400">property.chwezi.co.za</span>
-            </div>
-            <Image src={screenshotProperties} alt="AQAR property management dashboard showing managed properties" loading="eager" fetchpriority="high" class="rounded-b-lg" widths={[640, 1024, 1536]} sizes="(max-width: 1024px) 92vw, 560px" />
-          </div>
-        </div>
+      <div class="building">
+        <Image src={city} alt={fr ? 'Immeubles résidentiels autour d’une cour' : 'Apartment buildings around a shared courtyard'} widths={[480,700,960,1280]} sizes="(max-width: 800px) 94vw, 48vw" loading="eager" fetchpriority="high" quality={83} />
+        <a href={path('demo')+'#properties'}>
+          <span>{fr ? 'Portefeuille de démonstration' : 'Sample portfolio'}<strong>{fr ? '10 biens en gestion' : '10 properties under management'}</strong></span>
+          <span aria-hidden="true">↗</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="bg-white py-10">
-    <div class="mx-auto grid max-w-7xl grid-cols-2 gap-px overflow-hidden rounded-lg border border-neutral-200 bg-neutral-200 px-0 sm:grid-cols-4">
-      {c.proof.map((item) => (
-        <div class="bg-white p-5 sm:p-6">
-          <p class="font-display text-3xl font-extrabold text-primary-700">{item.value}</p>
-          <p class="mt-1 text-sm leading-snug text-neutral-600">{item.label}</p>
-        </div>
-      ))}
+  <section class="frame section worklist">
+    <div>
+      <h2>{fr ? 'Par où commencer ce matin ?' : 'What needs attention today?'}</h2>
+      <p>{fr ? 'Ouvrez le dossier qui vous intéresse pour voir comment l’équipe le traite dans Aqar.' : 'Pick a task to see how it looks in Aqar, using records from a sample portfolio.'}</p>
+      <a class="text-link" href={path('features')}>{fr ? 'Toutes les fonctionnalités' : 'Explore all features'} →</a>
     </div>
+    <ul>
+      {[1,2,3,5].map(i => <li><a href={path('demo')+'#'+tour[i].id}><span>{tour[i][lang][1]}</span><span aria-hidden="true">→</span></a></li>)}
+    </ul>
   </section>
 
-  <section class="bg-surface py-20 sm:py-24">
-    <div class="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
+  <section class="tint">
+    <div class="frame section split">
+      <a class="snapshot" href={path('demo')+'#maintenance'}>
+        <Image src={tour[3].image} alt={tour[3][lang][3]} widths={[620,960,1400]} sizes="(max-width: 800px) 90vw, 52vw" loading="lazy" />
+      </a>
       <div>
-        <h2 class="animate-on-scroll font-display text-3xl font-extrabold text-charcoal sm:text-4xl">{c.answerTitle}</h2>
-        <p class="animate-on-scroll stagger-1 mt-5 text-lg leading-relaxed text-neutral-700">{c.answer}</p>
-        <div class="animate-on-scroll stagger-2 mt-8 overflow-hidden rounded-lg">
-          <Image src={cityscape} alt="Modern apartment buildings representing managed rental portfolios" class="h-72 w-full object-cover" widths={[480, 760, 1024]} sizes="(max-width: 1024px) 100vw, 420px" />
-        </div>
-      </div>
-      <div>
-        <h2 class="animate-on-scroll font-display text-3xl font-extrabold text-charcoal sm:text-4xl">{c.painTitle}</h2>
-        <div class="mt-6 grid grid-cols-1 gap-4">
-          {c.pains.map((pain, i) => (
-            <div class={`animate-on-scroll stagger-${(i % 4) + 1} flex gap-4 rounded-lg border border-neutral-200 bg-white p-5 shadow-sm`}>
-              <div class="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-secondary-50 text-secondary-700">
-                <ClipboardCheck class="h-4 w-4" />
-              </div>
-              <p class="leading-relaxed text-neutral-700">{pain}</p>
-            </div>
-          ))}
-        </div>
+        <h2>{fr ? 'Une fuite signalée. Qui s’en charge ?' : 'A tenant reports a leak. Who’s on it?'}</h2>
+        <p>{fr ? 'Retrouvez le logement, le degré d’urgence et l’avancement des travaux. Le gestionnaire peut vérifier le coût de l’intervention avant de répondre au propriétaire.' : 'See which unit is affected, who has the job and whether the repair is complete. When the owner calls, you can check the cost against the original request.'}</p>
+        <a class="text-link" href={path('demo')+'#maintenance'}>{fr ? 'Voir les interventions' : 'See the repair queue'} →</a>
       </div>
     </div>
   </section>
-
-  <section class="bg-charcoal py-20 sm:py-24">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl">
-        <h2 class="animate-on-scroll font-display text-3xl font-extrabold text-white sm:text-4xl">{c.systemTitle}</h2>
-        <p class="animate-on-scroll stagger-1 mt-4 text-lg leading-relaxed text-neutral-300">{c.systemIntro}</p>
-      </div>
-      <div class="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {c.modules.map((module, i) => {
-          const Icon = module.icon;
-          return (
-            <article class={`animate-on-scroll stagger-${(i % 5) + 1} rounded-lg border border-white/10 bg-white/[0.04] p-6`}>
-              <div class="flex h-11 w-11 items-center justify-center rounded-md bg-primary-500/15 text-primary-300">
-                <Icon class="h-5 w-5" />
-              </div>
-              <h3 class="mt-5 font-display text-xl font-bold text-white">{module.title}</h3>
-              <p class="mt-3 text-sm leading-relaxed text-neutral-300">{module.desc}</p>
-            </article>
-          );
-        })}
-      </div>
-    </div>
+  <section class="frame section worklist">
+    <h2>{fr ? 'Questions fréquentes' : 'Questions about Aqar'}</h2>
+    <div>{questions.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div>
   </section>
-
-  <section class="bg-white py-20 sm:py-24">
-    <div class="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:px-8">
-      <div>
-        <h2 class="animate-on-scroll font-display text-3xl font-extrabold text-charcoal sm:text-4xl">{c.workflowsTitle}</h2>
-        <div class="animate-on-scroll stagger-1 mt-8 overflow-hidden rounded-lg">
-          <Image src={propertyQuarter} alt="Managed apartment quarter for rental property operations" class="h-80 w-full object-cover" widths={[480, 760, 1024]} sizes="(max-width: 1024px) 100vw, 420px" />
-        </div>
-      </div>
-      <div class="grid grid-cols-1 gap-4">
-        {c.workflows.map((item, i) => (
-          <article class={`animate-on-scroll stagger-${(i % 4) + 1} grid grid-cols-[4rem_1fr] gap-5 rounded-lg border border-neutral-200 bg-surface p-5`}>
-            <div class="font-display text-2xl font-extrabold text-primary-700">{item.step}</div>
-            <div>
-              <h3 class="font-display text-lg font-bold text-charcoal">{item.title}</h3>
-              <p class="mt-2 leading-relaxed text-neutral-700">{item.desc}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="bg-surface py-20 sm:py-24">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl">
-        <h2 class="animate-on-scroll font-display text-3xl font-extrabold text-charcoal sm:text-4xl">{c.proofTitle}</h2>
-        <p class="animate-on-scroll stagger-1 mt-4 text-lg leading-relaxed text-neutral-700">{c.proofIntro}</p>
-      </div>
-      <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-        {c.screenshotCards.map((card, i) => (
-          <article class={`animate-on-scroll stagger-${(i % 4) + 1} overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-sm`}>
-            <div class="bg-neutral-900 p-2">
-              <div class="flex items-center gap-1.5 rounded-t-md bg-neutral-800 px-3 py-2">
-                <span class="h-2.5 w-2.5 rounded-full bg-red-400"></span>
-                <span class="h-2.5 w-2.5 rounded-full bg-yellow-400"></span>
-                <span class="h-2.5 w-2.5 rounded-full bg-green-400"></span>
-              </div>
-              <Image src={card.image} alt={card.title} class="h-64 w-full rounded-b-md object-cover object-top" widths={[480, 760, 1024]} sizes="(max-width: 768px) 100vw, 50vw" />
-            </div>
-            <div class="p-5">
-              <h3 class="font-display text-lg font-bold text-charcoal">{card.title}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-neutral-600">{card.desc}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="bg-charcoal py-20 sm:py-24">
-    <div class="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-      <div>
-        <div class="flex h-12 w-12 items-center justify-center rounded-md bg-success-500/15 text-success-300">
-          <LockKeyhole class="h-6 w-6" />
-        </div>
-        <h2 class="mt-6 font-display text-3xl font-extrabold text-white sm:text-4xl">{c.complianceTitle}</h2>
-        <p class="mt-5 text-lg leading-relaxed text-neutral-300">{c.complianceIntro}</p>
-        <div class="mt-8 rounded-lg bg-white/[0.04] p-5">
-          <Image src={screenshotRoles} alt="AQAR role-based access management screen" class="rounded-md" widths={[480, 760]} sizes="(max-width: 1024px) 100vw, 520px" />
-        </div>
-      </div>
-      <div class="grid grid-cols-1 gap-4">
-        {c.compliance.map((item, i) => (
-          <article class={`animate-on-scroll stagger-${(i % 4) + 1} rounded-lg border border-white/10 bg-white/[0.04] p-6`}>
-            <div class="flex items-start gap-4">
-              <ShieldCheck class="mt-1 h-5 w-5 shrink-0 text-success-300" />
-              <div>
-                <h3 class="font-display text-lg font-bold text-white">{item.title}</h3>
-                <p class="mt-2 leading-relaxed text-neutral-300">{item.desc}</p>
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="bg-white py-20 sm:py-24">
-    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-3xl font-extrabold text-charcoal sm:text-4xl">{c.fitTitle}</h2>
-      <ul class="mt-7 grid grid-cols-1 gap-4 md:grid-cols-2">
-        {c.fit.map((item) => (
-          <li class="flex gap-3 rounded-lg border border-neutral-200 bg-surface p-5 text-lg leading-relaxed text-neutral-700">
-            <BadgeCheck class="mt-1 h-5 w-5 shrink-0 text-primary-600" />
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="bg-surface py-20 sm:py-24">
-    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-3xl font-extrabold text-charcoal sm:text-4xl">{c.faqTitle}</h2>
-      <div class="mt-8 space-y-4" x-data="{ active: 0 }">
-        {c.faqs.map((faq, i) => (
-          <div class="rounded-lg border border-neutral-200 bg-white shadow-sm">
-            <button type="button" id={`faq-question-${i}`} aria-controls={`faq-answer-${i}`} class="flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-left font-display font-bold text-charcoal" @click={`active = active === ${i} ? null : ${i}`} :aria-expanded={`active === ${i}`}>
-              <span>{faq.q}</span>
-              <MessageSquareText class="h-5 w-5 shrink-0 text-primary-600" />
-            </button>
-            <div id={`faq-answer-${i}`} role="region" aria-labelledby={`faq-question-${i}`} x-show={`active === ${i}`} x-cloak>
-              <p class="px-5 pb-5 leading-relaxed text-neutral-700">{faq.a}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <CtaBanner lang={lang} />
+  <CtaBanner lang={lang}/>
 </BaseLayout>

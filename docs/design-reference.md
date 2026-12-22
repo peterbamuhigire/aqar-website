@@ -1,6 +1,6 @@
 # Design Reference
 
-## Current Website
+## Original website brief (historical)
 - **URL:** https://aqarproperty.co.uk
 - **Platform:** WordPress
 - **Status:** Basic single-page site with 3 blog posts
@@ -8,7 +8,7 @@
 - **What to change:** Everything else — design, layout, structure, visual identity
 
 ## Reference Sites (for inspiration, not copying)
-- property.chwezi.co.za — The live Aqar demo (shows actual product UI)
+- The older interactive demo has been retired from the website. Use https://demo.aqarproperty.co.uk/ for the interactive demo and src/assets/tour for the website tour.
 - chwezi.co.za — Parent company site
 - techguypeter.com — Lead developer portfolio
 

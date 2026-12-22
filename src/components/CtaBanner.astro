@@ -1,55 +1,15 @@
 ---
-import type { Language } from '../utils/i18n';
-
-interface Props {
-  lang: Language;
-}
-
+import { getLocalizedPath, type Language } from '../utils/i18n';
+interface Props { lang: Language }
 const { lang } = Astro.props;
-
-const content = {
-  en: {
-    headline: 'Run your property portfolio in AQAR.',
-    subtitle: 'Open the live demo or speak with us about your properties, reporting needs, payment workflow, and onboarding path.',
-    demo: 'Open live demo',
-    whatsapp: 'Discuss your portfolio',
-  },
-  fr: {
-    headline: 'Gerez votre portefeuille immobilier dans AQAR.',
-    subtitle: 'Ouvrez la demo en ligne ou parlez-nous de votre portefeuille, de vos rapports, de vos paiements et de votre onboarding.',
-    demo: 'Ouvrir la demo',
-    whatsapp: 'Discuter du portefeuille',
-  },
-};
-
-const t = content[lang];
+const fr = lang === 'fr';
 ---
-
-<section class="bg-primary-700 py-20">
-  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
-    <h2 class="animate-on-scroll font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight">
-      {t.headline}
-    </h2>
-    <p class="animate-on-scroll stagger-1 mt-6 text-lg text-primary-100 max-w-2xl mx-auto leading-relaxed">
-      {t.subtitle}
-    </p>
-    <div class="animate-on-scroll stagger-2 mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-      <a
-        href="https://property.chwezi.co.za"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn inline-flex items-center rounded-lg bg-white px-8 py-4 text-base font-bold text-primary-700 shadow-lg hover:bg-neutral-100 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2"
-      >
-        {t.demo}
-      </a>
-      <a
-        href="https://wa.me/256784464178"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn inline-flex items-center rounded-lg bg-secondary-500 px-8 py-4 text-base font-bold text-charcoal shadow-lg hover:bg-secondary-600 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2"
-      >
-        {t.whatsapp}
-      </a>
+<section class="consult">
+  <div class="frame">
+    <div>
+      <h2>{fr ? 'Parlons de vos biens en location' : 'Talk through your portfolio'}</h2>
+      <p>{fr ? 'Indiquez le nombre de logements ou de locaux que vous gérez et ce que vous souhaitez voir en démonstration.' : 'Tell us how many units you manage and what you’d like to see in a demonstration.'}</p>
     </div>
+    <a class="action" href={getLocalizedPath('contact',lang)}>{fr ? 'Contacter l’équipe' : 'Talk to our team'} <span aria-hidden="true">→</span></a>
   </div>
 </section>

@@ -3,7 +3,6 @@ import type { Language } from '../../utils/i18n';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 
-import heroBg from '../../assets/images/AQAR-PROPERTY-09.jpg';
 
 interface Props {
   lang: Language;
@@ -45,7 +44,7 @@ const termsHtml = {
 <p>To use certain features of the Service, you must create an account. You agree to provide accurate, current, and complete information during registration and to keep your account information up to date. You are responsible for maintaining the confidentiality of your login credentials and for all activities that occur under your account.</p>
 
 <h2>4. Demo Access</h2>
-<p>We provide a free demonstration version of the Service at property.chwezi.co.za. Demo access does not require registration and is provided for evaluation purposes only. Data entered into the demo environment may be reset periodically without notice.</p>
+<p>The free <a href="/en/demo/">product tour</a> uses screenshots with sample data and requires no registration. Contact our team for a guided demonstration. If you use a separate demonstration environment, data entered there may be reset periodically without notice.</p>
 
 <h2>5. Acceptable Use</h2>
 <p>You agree to use the Service only for lawful purposes and in accordance with these Terms. You must not:</p>
@@ -105,7 +104,7 @@ const termsHtml = {
 <p>Pour utiliser certaines fonctionnalit\u00e9s du Service, vous devez cr\u00e9er un compte. Vous acceptez de fournir des informations exactes, actuelles et compl\u00e8tes lors de l\u2019inscription et de maintenir ces informations \u00e0 jour. Vous \u00eates responsable de la confidentialit\u00e9 de vos identifiants de connexion et de toutes les activit\u00e9s effectu\u00e9es sous votre compte.</p>
 
 <h2>4. Acc\u00e8s \u00e0 la D\u00e9mo</h2>
-<p>Nous fournissons une version de d\u00e9monstration gratuite du Service sur property.chwezi.co.za. L\u2019acc\u00e8s \u00e0 la d\u00e9mo ne n\u00e9cessite pas d\u2019inscription et est fourni uniquement \u00e0 des fins d\u2019\u00e9valuation. Les donn\u00e9es saisies dans l\u2019environnement de d\u00e9mo peuvent \u00eatre r\u00e9initialis\u00e9es p\u00e9riodiquement sans pr\u00e9avis.</p>
+<p>La visite guidée gratuite sur <a href="/fr/demo/">la page de démonstration</a> présente des captures avec des données fictives et ne nécessite aucune inscription. Pour une démonstration accompagnée, contactez notre équipe. Si vous utilisez un environnement de démonstration distinct, les données saisies peuvent \u00eatre r\u00e9initialis\u00e9es p\u00e9riodiquement sans pr\u00e9avis.</p>
 
 <h2>5. Utilisation Acceptable</h2>
 <p>Vous acceptez d\u2019utiliser le Service uniquement \u00e0 des fins l\u00e9gales et conform\u00e9ment \u00e0 ces Conditions. Vous ne devez pas :</p>
@@ -155,11 +154,11 @@ const termsHtml = {
 ---
 
 <BaseLayout lang={lang} title={t.title} description={t.description} pageKey="terms">
-  <Hero lang={lang} title={t.heroTitle} subtitle={t.heroSubtitle} bgImage={heroBg} />
+  <Hero lang={lang} title={t.heroTitle} subtitle={t.heroSubtitle} />
 
   <section class="bg-surface py-16">
     <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-      <article class="animate-on-scroll prose" set:html={termsHtml[lang]} />
+      <article class="prose" set:html={termsHtml[lang]} />
     </div>
   </section>
 </BaseLayout>

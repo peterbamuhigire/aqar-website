@@ -41,7 +41,7 @@ export function getPageKeyFromPath(pathname: string): string {
   const cleanPath = pathname.replace(/^\/+|\/+$/g, '');
   const [langSegment, ...slugParts] = cleanPath.split('/');
 
-  if (!isValidLang(langSegment || '')) return '';
+  if (!langSegment || !isValidLang(langSegment)) return '';
   if (slugParts.length === 0) return '';
 
   const localizedSlug = slugParts.join('/');

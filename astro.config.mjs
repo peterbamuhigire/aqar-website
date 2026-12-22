@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
+import { getPageKeyFromPath, getLocalizedPath, languages } from './src/utils/i18n';
 
 // https://astro.build/config
 export default defineConfig({
@@ -10,12 +11,13 @@ export default defineConfig({
   integrations: [sitemap({
     // The root URL is a noindex language redirect; list only the canonical /en/ and /fr/ pages.
     filter: (page) => page !== 'https://aqarproperty.co.uk/',
-    i18n: {
-      defaultLocale: 'en',
-      locales: {
-        en: 'en-GB',
-        fr: 'fr-FR',
-      },
+    // English and French slugs differ, including all three guides.
+    serialize(item) {
+      const key = getPageKeyFromPath(new URL(item.url).pathname);
+      item.links = languages.map(lang => ({
+        lang, url: new URL(getLocalizedPath(key, lang), item.url).href
+      }));
+      return item;
     },
   })],
   vite: {

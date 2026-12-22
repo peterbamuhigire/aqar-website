@@ -3,7 +3,6 @@ import type { Language } from '../../utils/i18n';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 
-import heroBg from '../../assets/images/AQAR-PROPERTY-04.jpg';
 
 interface Props {
   lang: Language;
@@ -221,11 +220,11 @@ const privacyHtml = {
 ---
 
 <BaseLayout lang={lang} title={t.title} description={t.description} pageKey="privacy">
-  <Hero lang={lang} title={t.heroTitle} subtitle={t.heroSubtitle} bgImage={heroBg} />
+  <Hero lang={lang} title={t.heroTitle} subtitle={t.heroSubtitle} />
 
   <section class="bg-surface py-16">
     <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-      <article class="animate-on-scroll prose" set:html={privacyHtml[lang]} />
+      <article class="prose" set:html={privacyHtml[lang]} />
     </div>
   </section>
 </BaseLayout>

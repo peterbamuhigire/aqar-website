@@ -10,7 +10,7 @@ composer.phar
 composer-setup.php
 
 # email rate limit data
-data/
+/data/
 
 # logs
 npm-debug.log*

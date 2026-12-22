@@ -1,8 +1,8 @@
-@import 'tailwindcss';
+@import 'tailwindcss' source('../');
 
-@import '@fontsource/source-serif-4/700.css';
-@import '@fontsource/source-sans-3/400.css';
-@import '@fontsource/source-sans-3/600.css';
+@import '@fontsource/source-serif-4/latin-700.css';
+@import '@fontsource/source-sans-3/latin-400.css';
+@import '@fontsource/source-sans-3/latin-600.css';
 
 /* ------------------------------------------------
    Tailwind v4 Theme — Kampala Dusk palette
@@ -148,101 +148,6 @@
   transform: translateY(0);
 }
 
-/* ------------------------------------------------
-   Scroll-triggered animations
-   ------------------------------------------------ */
-.animate-on-scroll {
-  opacity: 1;
-  transform: none;
-}
-
-/* Stagger delay classes */
-.stagger-1 { transition-delay: 100ms; }
-.stagger-2 { transition-delay: 200ms; }
-.stagger-3 { transition-delay: 300ms; }
-.stagger-4 { transition-delay: 400ms; }
-.stagger-5 { transition-delay: 500ms; }
-
-/* ------------------------------------------------
-   Screenshot trigger styles
-   ------------------------------------------------ */
-.screenshot-trigger {
-  display: block;
-  width: 100%;
-  border: 0;
-  padding: 0;
-  background: transparent;
-  text-align: left;
-  cursor: zoom-in;
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
-}
-
-.screenshot-trigger:hover {
-  transform: scale(1.02);
-  box-shadow: var(--shadow-xl);
-}
-
-.screenshot-trigger .expand-hint {
-  opacity: 0;
-  transition: opacity var(--transition-fast);
-}
-
-.screenshot-trigger:hover .expand-hint {
-  opacity: 1;
-}
-
-/* ------------------------------------------------
-   Button micro-interactions
-   ------------------------------------------------ */
-.btn {
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
-}
-
-.btn:hover {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-md);
-}
-
-.btn:active {
-  transform: translateY(0);
-  box-shadow: var(--shadow-sm);
-}
-
-/* ------------------------------------------------
-   Card hover micro-interactions
-   ------------------------------------------------ */
-.card-hover {
-  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
-}
-
-.card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
-}
-
-/* ------------------------------------------------
-   Respect prefers-reduced-motion (MANDATORY)
-   ------------------------------------------------ */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-
-  .animate-on-scroll {
-    opacity: 1;
-    transform: none;
-  }
-
-}
-
-/* ------------------------------------------------
-   Prose styles (blog / legal pages)
-   ------------------------------------------------ */
 .prose {
   max-width: 72ch;
   line-height: 1.75;
@@ -347,4 +252,9 @@
 .prose th {
   background: var(--color-neutral-50);
   font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }

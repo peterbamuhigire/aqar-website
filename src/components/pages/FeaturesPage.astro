@@ -1,313 +1,65 @@
 ---
-import type { Language } from '../../utils/i18n';
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CtaBanner from '../CtaBanner.astro';
-import Lightbox from '../Lightbox.astro';
-import {
-  Building2,
-  Database,
-  FileSpreadsheet,
-  FileText,
-  LockKeyhole,
-  MapPinned,
-  ReceiptText,
-  ShieldCheck,
-  UsersRound,
-  Wrench,
-} from 'lucide-astro';
-
-import heroBg from '../../assets/images/AQAR-PROPERTY-05.jpg';
-import screenshotDashboard from '../../assets/images/SCREENSHOT-PROPERTIES-LIST.jpg';
-import screenshotRent from '../../assets/images/SCREENSHOT-RENT-PAYMENT.jpg';
-import screenshotRemittance from '../../assets/images/SCREENSHOT-MONTHLY-REPORT-REMMITANCE-DETAILS-FOR-LANDLORD-WITH-COMMISION-DUE-TO-COMPANY.jpg';
-import screenshotMaintenance from '../../assets/images/SCREENSHOT-ADD-MAINTENANCE-RECORD.jpg';
-import screenshotDocuments from '../../assets/images/SCREENSHOT-LEASE-EXPIRY-REPORT.jpg';
-import screenshotRoles from '../../assets/images/SCREENSHOT-PERMISSIONS-ROLES-MANAGEMENT-RBAC.jpg';
-import screenshotGps from '../../assets/images/SCREENSHOT-GPS-REPORTS.jpg';
-import screenshotLandlords from '../../assets/images/SCREENSHOT-LANDLORDS-LIST.jpg';
-
-interface Props {
-  lang: Language;
-}
-
+import { tour } from '../../data/tour';
+import { getLocalizedPath, type Language } from '../../utils/i18n';
+interface Props { lang: Language }
 const { lang } = Astro.props;
-
-const content = {
-  en: {
-    title: 'AQAR Features | Rent, Tenants, Maintenance and Reports',
-    description: 'AQAR features: portfolio dashboard, tenant and lease records, rent invoicing, payment proof checks, landlord remittances, maintenance, inspections and audit trails.',
-    heroTitle: 'A property management platform built around real rent operations',
-    heroSubtitle: 'Aqar gives every role a clear workspace: managers see action queues, accountants verify collections, landlords view reports, and tenants access their records.',
-    directTitle: 'What does AQAR include?',
-    directAnswer: 'AQAR includes the core web workflows required to operate rental property portfolios: properties, units, tenants, leases, invoices, manual payments, payment proof verification, receipts, maintenance, inspections, landlord statements, remittances, documents, announcements, access control, audit trails, and Excel import/export.',
-    sections: [
-      {
-        title: 'Dashboard and portfolio command centre',
-        desc: 'Start each day with occupancy, vacancies, arrears, lease expiries, unverified payments, maintenance, and portfolio health instead of searching through spreadsheets.',
-        bullets: ['Role-specific dashboards for managers, accountants, and landlords', 'Property, unit, occupancy, vacancy, and assignment views', 'Action queues for overdue payments, expiring leases, and unresolved work', 'Portfolio ranking by value, occupancy, collections, and operating status'],
-        image: screenshotDashboard,
-        icon: Building2,
-      },
-      {
-        title: 'Tenant identity, leases, and records',
-        desc: 'Keep tenant identity, tenancy history, lease terms, deposits, documents, and notes in one controlled place while respecting privacy boundaries.',
-        bullets: ['Tenant profiles linked to units and leases', 'Lease start, end, renewal, deposit, billing day, and notice details', 'Expiry alerts for renewal and follow-up', 'Global tenant identity model with biography-only boundaries'],
-        image: screenshotLandlords,
-        icon: UsersRound,
-      },
-      {
-        title: 'Rent invoicing and payment proof verification',
-        desc: 'Move collections from screenshots and informal messages into invoices, proof review, receipts, balances, and arrears workflows.',
-        bullets: ['Rent invoices and payment records', 'Manual payment capture for payment-proof operations', 'Proof verification and rejection workflow', 'Receipts, tenant balances, arrears, and partial payment tracking'],
-        image: screenshotRent,
-        icon: ReceiptText,
-      },
-      {
-        title: 'Period close and landlord remittance statements',
-        desc: 'Give landlords credible reports that explain rent received, commissions, deductions, maintenance costs, remittances, and balances.',
-        bullets: ['Monthly close workflow', 'Management fee and deduction handling', 'Landlord remittance statements and paid status', 'Downloadable reports that reduce repeated landlord calls'],
-        image: screenshotRemittance,
-        icon: FileSpreadsheet,
-      },
-      {
-        title: 'Maintenance and inspection evidence',
-        desc: 'Turn maintenance requests, costs, photos, assignments, inspection checklists, and follow-up into traceable operational records.',
-        bullets: ['Maintenance request logging and assignment', 'Status tracking from reported to resolved', 'Cost capture per property and unit', 'Inspection templates, photo evidence, and report outputs'],
-        image: screenshotMaintenance,
-        icon: Wrench,
-      },
-      {
-        title: 'Documents, notices, and communications',
-        desc: 'Keep lease files, invoices, receipts, statements, notices, and tenant-facing documents attached to the right entity instead of scattered across phones and folders.',
-        bullets: ['Entity-linked document storage', 'Lease expiry, reports, receipts, and statements', 'Announcements, reminders, SMS/email/push-ready event model', 'Communication records tied to the tenancy context'],
-        image: screenshotDocuments,
-        icon: FileText,
-      },
-      {
-        title: 'Security, roles, and audit trail',
-        desc: 'Protect sensitive property, tenant, payment, and landlord data with role-aware access and traceable actions.',
-        bullets: ['Role-based access control for staff and stakeholders', 'Company isolation for operational data', 'Support access designed to be approved and auditable', 'Audit trails for sensitive financial, document, and identity actions'],
-        image: screenshotRoles,
-        icon: LockKeyhole,
-      },
-      {
-        title: 'GIS, reports, and country configuration',
-        desc: 'Support location-aware property management and keep regional requirements organized through clear payment, tax, identity, currency, and communication settings.',
-        bullets: ['GPS and location reports', 'Exports for operational review', 'Uganda-first workflows for rent operations', 'Configuration points for payment, tax, identity, currency, and communication differences'],
-        image: screenshotGps,
-        icon: MapPinned,
-      },
-    ],
-    comparisonTitle: 'AQAR compared with spreadsheet property management',
-    comparison: [
-      ['Rent collection', 'Manual matching of screenshots and references', 'Invoices, proof review, receipts, arrears, balances, and audit history'],
-      ['Landlord reporting', 'Late manual reports assembled from multiple files', 'Period close, remittance statements, deductions, and downloadable outputs'],
-      ['Maintenance', 'Phone calls, chat threads, and personal photo galleries', 'Requests, assignments, costs, status, and evidence records'],
-      ['Access control', 'Shared files and informal permissions', 'Roles, company isolation, support controls, and sensitive-action logs'],
-      ['Tenant service', 'Repeated calls for balances, receipts, and documents', 'Self-service records and structured notices where enabled'],
-    ],
-    faqTitle: 'Feature questions',
-    faqs: [
-      { q: 'Does AQAR work for property management companies?', a: 'Yes. Property management firms use AQAR to manage tenant records, collections, landlord reporting, maintenance tracking, remittances, documents, and access control across many owners and units.' },
-      { q: 'Can landlords log in to see their reports?', a: 'Yes. Aqar gives landlords portfolio visibility, collections, arrears, vacancies, maintenance costs, remittances, and downloadable reports according to their access permissions.' },
-      { q: 'Can tenants submit payment proof?', a: 'Yes. AQAR supports tenant payment proof submission and manager or accountant verification so payment records move through a structured workflow.' },
-      { q: 'Does AQAR support Excel import and export?', a: 'Yes. Excel import/export is part of the onboarding and exit workflow so teams can migrate from spreadsheets without losing control of their records.' },
-      { q: 'What makes AQAR different from a generic imported PMS?', a: 'AQAR is built around Uganda-first rent operations, payment proof workflows, landlord remittances, SMS-ready communication, DPPA-aware tenant data, and company isolation rather than broad real estate listing workflows.' },
-    ],
-  },
-  fr: {
-    title: 'Fonctionnalités AQAR | Loyers, locataires, maintenance, rapports',
-    description: 'Fonctionnalités AQAR : tableau de bord, baux, facturation, vérification des preuves de paiement, versements aux propriétaires, maintenance et audits.',
-    heroTitle: 'Une plateforme de gestion immobilière construite autour des vraies opérations locatives',
-    heroSubtitle: 'Aqar donne à chaque rôle un espace clair : les gestionnaires voient les actions, les comptables vérifient les encaissements, les propriétaires consultent les rapports et les locataires accèdent à leurs dossiers.',
-    directTitle: 'Que comprend AQAR ?',
-    directAnswer: 'AQAR comprend les workflows web essentiels pour gérer un portefeuille locatif : biens, unités, locataires, baux, factures, paiements manuels, vérification de preuves, reçus, maintenance, inspections, relevés propriétaires, versements, documents, annonces, contrôle d’accès, audits et import/export Excel.',
-    sections: [
-      {
-        title: 'Tableau de bord et centre de commande',
-        desc: 'Commencez la journée avec occupation, vacances, arriérés, expirations de bail, paiements non vérifiés, maintenance et santé du portefeuille.',
-        bullets: ['Tableaux par rôle pour gestionnaires, comptables et propriétaires', 'Vues biens, unités, occupation, vacances et affectations', 'Files d’action pour impayés, baux expirants et travaux ouverts', 'Classement du portefeuille par valeur, occupation, collections et statut'],
-        image: screenshotDashboard,
-        icon: Building2,
-      },
-      {
-        title: 'Identité locataire, baux et dossiers',
-        desc: 'Gardez identité, historique de location, termes de bail, cautions, documents et notes dans un espace contrôlé.',
-        bullets: ['Profils locataires liés aux unités et baux', 'Dates, renouvellement, caution, jour de facturation et préavis', 'Alertes d’expiration et de renouvellement', 'Identité globale avec limites biographiques uniquement'],
-        image: screenshotLandlords,
-        icon: UsersRound,
-      },
-      {
-        title: 'Facturation et vérification des preuves',
-        desc: 'Transformez les collections en factures, preuves à vérifier, reçus, soldes et workflows d’arriérés.',
-        bullets: ['Factures de loyer et enregistrements de paiement', 'Capture manuelle des paiements pour les opérations de preuve', 'Workflow vérification/rejet des preuves', 'Reçus, soldes locataires, arriérés et paiements partiels'],
-        image: screenshotRent,
-        icon: ReceiptText,
-      },
-      {
-        title: 'Clôture et versements propriétaires',
-        desc: 'Fournissez des rapports clairs sur loyers reçus, commissions, déductions, coûts de maintenance, versements et soldes.',
-        bullets: ['Workflow de clôture mensuelle', 'Frais de gestion et déductions', 'Relevés de versement et statut payé', 'Rapports téléchargeables qui réduisent les appels'],
-        image: screenshotRemittance,
-        icon: FileSpreadsheet,
-      },
-      {
-        title: 'Maintenance et preuves d’inspection',
-        desc: 'Transformez demandes, coûts, photos, affectations et checklists en dossiers opérationnels traçables.',
-        bullets: ['Enregistrement et affectation des demandes', 'Suivi du statut jusqu’à résolution', 'Coûts par bien et unité', 'Modèles d’inspection, photos et rapports'],
-        image: screenshotMaintenance,
-        icon: Wrench,
-      },
-      {
-        title: 'Documents, avis et communications',
-        desc: 'Gardez baux, factures, reçus, relevés, avis et documents rattachés à la bonne entité.',
-        bullets: ['Stockage documentaire lié aux entités', 'Baux, rapports, reçus et relevés', 'Annonces et rappels avec modèle événementiel SMS/e-mail/push', 'Communication rattachée au contexte du bail'],
-        image: screenshotDocuments,
-        icon: FileText,
-      },
-      {
-        title: 'Sécurité, rôles et audit',
-        desc: 'Protégez les données sensibles avec accès par rôle et actions traçables.',
-        bullets: ['Contrôle d’accès par rôle', 'Isolation des données par société', 'Accès support approuvé et auditable', 'Journaux pour actions financières, documentaires et identité'],
-        image: screenshotRoles,
-        icon: LockKeyhole,
-      },
-      {
-        title: 'GIS, rapports et configuration pays',
-        desc: 'Soutenez la gestion géolocalisée et gardez les exigences régionales organisées par paiement, taxe, identité, devise et communication.',
-        bullets: ['Rapports GPS et localisation', 'Exports opérationnels', 'Workflows Uganda-first pour les opérations locatives', 'Points de configuration pour paiement, taxe, identité, devise et communication'],
-        image: screenshotGps,
-        icon: MapPinned,
-      },
-    ],
-    comparisonTitle: 'AQAR comparé à la gestion par tableur',
-    comparison: [
-      ['Collecte des loyers', 'Association manuelle des captures et références', 'Factures, preuves, reçus, arriérés, soldes et audit'],
-      ['Rapports propriétaires', 'Rapports manuels tardifs depuis plusieurs fichiers', 'Clôture, relevés de versement, déductions et exports'],
-      ['Maintenance', 'Appels, discussions et photos sur téléphones', 'Demandes, affectations, coûts, statuts et preuves'],
-      ['Contrôle d’accès', 'Fichiers partagés et permissions informelles', 'Rôles, isolation, contrôles support et journaux'],
-      ['Service locataire', 'Appels répétés pour soldes, reçus et documents', 'Dossiers self-service et avis structurés selon configuration'],
-    ],
-    faqTitle: 'Questions sur les fonctionnalités',
-    faqs: [
-      { q: 'AQAR convient-il aux sociétés de gestion ?', a: 'Oui. Les sociétés de gestion utilisent AQAR pour gérer dossiers locataires, collections, rapports propriétaires, maintenance, versements, documents et accès contrôlé sur plusieurs propriétaires et unités.' },
-      { q: 'Les propriétaires peuvent-ils consulter leurs rapports ?', a: 'Oui. Aqar donne aux propriétaires la visibilité sur portefeuille, collections, arriérés, vacances, coûts de maintenance, versements et rapports téléchargeables selon leurs permissions.' },
-      { q: 'Les locataires peuvent-ils soumettre une preuve de paiement ?', a: 'Oui. AQAR supporte la soumission de preuves par locataire et la vérification par gestionnaire ou comptable dans un workflow structuré.' },
-      { q: 'AQAR supporte-t-il import et export Excel ?', a: 'Oui. L’import/export Excel fait partie de l’onboarding et de la sortie afin de migrer depuis les tableurs sans perdre le contrôle des données.' },
-      { q: 'Quelle différence avec un PMS importé ?', a: 'AQAR est construit autour des opérations locatives Uganda-first, preuves de paiement, versements propriétaires, communication SMS-ready, données locataires DPPA-aware et isolation par société.' },
-    ],
-  },
-};
-
-const c = content[lang];
+const fr = lang === 'fr';
+const title = fr ? 'Fonctionnalités de gestion locative | Aqar' : 'Rent collection, leases and landlord reports | Aqar';
+const description = fr ? 'Découvrez comment gérer les biens, facturer les loyers, vérifier les paiements et préparer les décomptes des propriétaires dans Aqar.' : 'See how Aqar connects property records, rent invoices, payment verification, lease renewals, maintenance requests and landlord statements.';
+const groups = fr ? [
+  ['Biens et baux', 'Retrouvez chaque logement dans son immeuble. Consultez les disponibilités et les baux qui arrivent à échéance avant de contacter les locataires.', 'Le dossier rassemble les dates, le loyer convenu et les documents du bail.', 0, 2],
+  ['Loyers et justificatifs', 'Établissez les factures à partir des baux. Quand un locataire envoie une preuve de virement ou de paiement mobile, comparez-la au relevé avant de la valider.', 'Rattachez le paiement à la facture. Consultez le reçu et le solde restant dans le dossier du locataire.', 1],
+  ['Travaux et inspections', 'Affectez chaque demande à un intervenant et suivez les travaux par ordre de priorité. Conservez les photos et les frais dans le dossier du bien.', 'Planifiez les visites périodiques et les états des lieux. Retrouvez les observations qui nécessitent une intervention.', 3, 4],
+  ['Rapports et décomptes', 'Repérez les loyers échus par locataire et par ancienneté. Comparez les encaissements sur la période de votre choix.', 'Pour les biens gérés pour le compte de tiers, vérifiez les décomptes et les commissions avant de suivre les versements aux propriétaires.', 5]
+] as const : [
+  ['Properties and leases', 'Find each unit under its building. Check vacancies and see which leases will expire before calling tenants about renewals.', 'The lease record brings together the agreed rent, dates and supporting documents.', 0, 2],
+  ['Rent invoices and receipts', 'Raise invoices from leases. When a tenant sends proof of a bank transfer or mobile money payment, check the details against your records before confirming it.', 'Allocate the payment to the invoice. Look up the receipt and the remaining balance when a tenant queries a charge.', 1],
+  ['Repairs and inspections', 'Assign a repair, set its priority and keep photos and costs with the request. Check the work still in progress at each building.', 'Schedule periodic visits and move-out inspections. Review the findings and follow up on outstanding work.', 3, 4],
+  ['Reports and landlord statements', 'Find overdue rent by tenant and by age. Check collections over a specific date range and review occupancy by property.', 'Managing for other owners? Review each landlord’s statement and the agency commission, then track the payment to the owner.', 5]
+] as const;
+const url = getLocalizedPath('demo',lang);
 ---
-
-<BaseLayout lang={lang} title={c.title} description={c.description} pageKey="features">
-  <Lightbox />
-
-  <section class="relative overflow-hidden bg-charcoal">
-    <Image src={heroBg} alt="" loading="eager" class="absolute inset-0 h-full w-full object-cover opacity-30" widths={[640, 1024, 1536, 2048]} sizes="100vw" />
-    <div class="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/90 to-charcoal/55"></div>
-    <div class="relative mx-auto grid min-h-[68vh] max-w-7xl grid-cols-1 items-center gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_0.85fr] lg:px-8">
-      <div>
-        <h1 class="animate-on-scroll font-display text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">{c.heroTitle}</h1>
-        <p class="animate-on-scroll stagger-1 mt-6 max-w-2xl text-lg leading-relaxed text-neutral-200 sm:text-xl">{c.heroSubtitle}</p>
-      </div>
-      <div class="animate-on-scroll stagger-2 rounded-lg bg-white/[0.06] p-5">
-        <Image src={screenshotDashboard} alt="AQAR dashboard feature screen" loading="eager" fetchpriority="high" class="rounded-md" widths={[480, 760, 1024]} sizes="(max-width: 1024px) 92vw, 480px" />
-      </div>
-    </div>
-  </section>
-
-  <section class="bg-white py-16">
-    <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-[0.75fr_1.25fr] lg:px-8">
-      <div>
-        <h2 class="font-display text-3xl font-extrabold text-charcoal">{c.directTitle}</h2>
-      </div>
-      <p class="text-xl leading-relaxed text-neutral-700">{c.directAnswer}</p>
-    </div>
-  </section>
-
-  {c.sections.map((feature, i) => {
-    const isDark = i % 2 === 0;
-    const imageLeft = i % 2 === 1;
-    const Icon = feature.icon;
-    return (
-      <section class:list={[isDark ? 'bg-charcoal' : 'bg-surface', 'py-20 sm:py-24']}>
-        <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-          <div class:list={[imageLeft && 'lg:order-2']}>
-            <div class:list={['flex h-12 w-12 items-center justify-center rounded-md', isDark ? 'bg-primary-500/15 text-primary-300' : 'bg-primary-50 text-primary-700']}>
-              <Icon class="h-6 w-6" />
-            </div>
-            <h2 class:list={['mt-6 font-display text-3xl font-extrabold sm:text-4xl', isDark ? 'text-white' : 'text-charcoal']}>{feature.title}</h2>
-            <p class:list={['mt-4 text-lg leading-relaxed', isDark ? 'text-neutral-300' : 'text-neutral-700']}>{feature.desc}</p>
-            <ul class="mt-7 space-y-3">
-              {feature.bullets.map((bullet) => (
-                <li class:list={['flex gap-3 leading-relaxed', isDark ? 'text-neutral-300' : 'text-neutral-700']}>
-                  <ShieldCheck class="mt-1 h-5 w-5 shrink-0 text-success-500" />
-                  <span>{bullet}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div class:list={[imageLeft && 'lg:order-1']}>
-            <div class="rounded-xl bg-neutral-900 p-2 shadow-xl">
-              <div class="flex items-center gap-1.5 rounded-t-lg bg-neutral-800 px-3 py-2">
-                <span class="h-2.5 w-2.5 rounded-full bg-red-400"></span>
-                <span class="h-2.5 w-2.5 rounded-full bg-yellow-400"></span>
-                <span class="h-2.5 w-2.5 rounded-full bg-green-400"></span>
-              </div>
-              <Image src={feature.image} alt={feature.title} class="max-h-[430px] w-full rounded-b-lg object-cover object-top" widths={[480, 760, 1024]} sizes="(max-width: 1024px) 100vw, 50vw" />
-            </div>
+<BaseLayout lang={lang} title={title} description={description} pageKey="features">
+  <div class="frame">
+    <header class="page-title">
+      <h1>{fr ? 'La gestion locative avec Aqar' : 'Managing rentals with Aqar'}</h1>
+      <p>{fr ? 'Du bail au décompte mensuel, retrouvez les opérations de chaque logement. Les liens ouvrent la visite guidée avec des données fictives.' : 'Follow each unit from lease signing to the monthly statement. Open a screen below to explore the sample portfolio.'}</p>
+    </header>
+    <nav class="chapters" aria-label={fr ? 'Fonctionnalités' : 'Features'}>
+      {groups.map(([name,,,i])=><a href={'#'+tour[i].id}>{name}</a>)}
+    </nav>
+    {groups.map(([name,first,second,i,j])=>
+      <section class="split section feature" id={tour[i].id}>
+        <div>
+          <h2>{name}</h2>
+          <p>{first}</p><p>{second}</p>
+          <div class="actions">
+            <a class="text-link" href={url+'#'+tour[i].id}>{tour[i][lang][0]} →</a>
+            {j !== undefined && <a class="text-link" href={url+'#'+tour[j].id}>{tour[j][lang][0]} →</a>}
           </div>
         </div>
+        <a class="snapshot" href={url+'#'+tour[i].id}><Image src={tour[i].image} alt={tour[i][lang][3]} widths={[540,860,1300]} sizes="(max-width:800px) 90vw, 50vw" loading={i ? 'lazy' : 'eager'} quality={86}/></a>
       </section>
-    );
-  })}
-
-  <section class="bg-white py-20 sm:py-24">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-3xl font-extrabold text-charcoal sm:text-4xl">{c.comparisonTitle}</h2>
-      <div class="mt-8 overflow-hidden rounded-lg border border-neutral-200">
-        <table class="w-full border-collapse text-left">
-          <thead class="bg-charcoal text-white">
-            <tr>
-              <th class="px-5 py-4 text-sm font-bold">{lang === 'en' ? 'Workflow' : 'Workflow'}</th>
-              <th class="px-5 py-4 text-sm font-bold">{lang === 'en' ? 'Spreadsheet pattern' : 'Mode tableur'}</th>
-              <th class="px-5 py-4 text-sm font-bold">AQAR</th>
-            </tr>
-          </thead>
-          <tbody>
-            {c.comparison.map((row) => (
-              <tr class="border-t border-neutral-200">
-                <th class="bg-surface px-5 py-4 font-display text-sm font-bold text-charcoal">{row[0]}</th>
-                <td class="px-5 py-4 text-sm leading-relaxed text-neutral-700">{row[1]}</td>
-                <td class="px-5 py-4 text-sm leading-relaxed text-neutral-700">{row[2]}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+    )}
+    <section class="worklist section feature">
+      <h2>{fr ? 'Accès et mise en service' : 'Access and onboarding'}</h2>
+      <div>
+        {(fr ? [
+          ['Locataires','Consulter les factures, transmettre un justificatif et suivre une réparation dans leur espace.'],
+          ['Propriétaires','Consulter les décomptes et les versements relatifs à leurs biens.'],
+          ['Équipe de gestion','Accorder les accès par rôle, retrouver les documents et consulter l’historique des actions.'],
+          ['Reprise de données','Préparer les feuilles Excel avec l’équipe Aqar pour vérifier les colonnes et les lignes avant importation.']
+        ] : [
+          ['Tenants','Check invoices, send proof of payment and follow repair requests through the tenant portal.'],
+          ['Landlords','Look up statements and payments for the properties they own.'],
+          ['Management team','Set access by role, find documents and review the history of actions by staff.'],
+          ['Moving from spreadsheets','Review your Excel files with the Aqar team to identify which records can be imported and check the columns before moving data.']
+        ]).map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}
       </div>
-    </div>
-  </section>
-
-  <section class="bg-charcoal py-20 sm:py-24">
-    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-      <div class="flex h-12 w-12 items-center justify-center rounded-md bg-primary-500/15 text-primary-300">
-        <Database class="h-6 w-6" />
-      </div>
-      <h2 class="mt-6 font-display text-3xl font-extrabold text-white">{c.faqTitle}</h2>
-      <div class="mt-8 space-y-4">
-        {c.faqs.map((faq) => (
-          <article class="rounded-lg border border-white/10 bg-white/[0.04] p-6">
-            <h3 class="font-display text-lg font-bold text-white">{faq.q}</h3>
-            <p class="mt-3 leading-relaxed text-neutral-300">{faq.a}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <CtaBanner lang={lang} />
+    </section>
+  </div>
+  <CtaBanner lang={lang}/>
 </BaseLayout>
