@@ -1,6 +1,7 @@
 ---
 import { getLocalizedPath, type Language } from '../utils/i18n';
 import ChweziPolicyLinks from './ChweziPolicyLinks.astro';
+import Brand from './Brand.astro';
 interface Props { lang: Language }
 const { lang } = Astro.props;
 const fr = lang === 'fr';
@@ -14,7 +15,7 @@ const links = [
   <div class="frame">
     <div class="foot-top">
       <div>
-        <a class="brand" href={getLocalizedPath('',lang)}><img src="/favicon.svg" width="36" height="36" alt="" />Aqar</a>
+        <Brand lang={lang} reversed />
         <p>© {new Date().getFullYear()} <a href={'https://chwezicore.com/'+lang+'/'}>Chwezi Core Systems Limited</a></p>
         <p>Salaama Road, Munyonyo<br/>P.O. Box 117385, Kampala, {fr ? 'Ouganda' : 'Uganda'}</p>
       </div>

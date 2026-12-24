@@ -1,16 +1,23 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DemoButton from '../DemoButton.astro';
 import CtaBanner from '../CtaBanner.astro';
 import { getLocalizedPath, type Language } from '../../utils/i18n';
 import { tour } from '../../data/tour';
-import city from '../../assets/images/PHOTO-BANK-APARTMENT-QUARTER.jpg';
+import city from '../../assets/images/PHOTO-BANK-CITYSCAPE.jpg';
 
 interface Props { lang: Language }
 const { lang } = Astro.props;
 const fr = lang === 'fr';
 const path = (key: string) => getLocalizedPath(key,lang);
+const compactSkyline = await getImage({ src: city, width: 960, height: 960, fit: 'cover', format: 'webp', quality: 84 });
+const tasks = [
+  { step: tour[1], icon: 'M3 5h18v14H3z M3 10h18 M7 15h4' },
+  { step: tour[2], icon: 'M4 5h16v16H4z M4 10h16 M8 3v4 M16 3v4 M8 15h2 M14 15h2' },
+  { step: tour[3], icon: 'M21 6a6 6 0 0 1-7.7 7.7l-7 7a2.2 2.2 0 0 1-3.1-3.1l7-7A6 6 0 0 1 18 3l-4 4 3 3z' },
+  { step: tour[5], icon: 'M4 3v17h17 M9 15v-4 M14 15V5 M19 15V8' },
+];
 const questions = fr ? [
   ['Puis-je gérer mes propres logements ?', 'Oui. Regroupez vos biens, consultez les baux et suivez les loyers par logement. Si votre agence gère aussi des biens pour des tiers, elle peut préparer un décompte pour chaque propriétaire.'],
   ['Comment vérifier un paiement par mobile money ?', 'Le locataire envoie un justificatif. Votre équipe compare la référence et le montant au relevé avant de valider le paiement et de délivrer le reçu.'],
@@ -30,33 +37,45 @@ const description = fr ? 'Gérez les loyers, les baux, les travaux et les décom
   mainEntity:questions.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))
 }]}>
   <section class="opening">
+    <picture>
+      <source media="(max-width: 60rem)" srcset={compactSkyline.src} />
+      <Image class="skyline" src={city} alt="" widths={[1280,1440,1920,2222]} sizes="100vw" loading="eager" fetchpriority="high" quality={84} />
+    </picture>
     <div class="frame">
       <div class="pitch">
+        <p class="eyebrow">{fr ? 'Logiciel de gestion locative' : 'Property management software'}</p>
         <h1>{fr ? 'Qui a payé ?' : 'See who’s paid.'} <em>{fr ? 'Qui relancer ?' : 'Know what’s due.'}</em></h1>
-        <p class="deck">{fr ? 'Aqar aide les propriétaires et les agences en Ouganda à suivre les loyers, les baux et les réparations de chaque logement et à préparer les décomptes mensuels.' : 'Property management software for landlords and agencies in Uganda. Track rent, leases and repairs for each unit, then prepare the monthly landlord statement.'}</p>
+        <p class="deck">{fr ? 'Aqar aide les propriétaires et les agences en Ouganda à suivre les loyers, les baux et les réparations et à préparer les décomptes mensuels.' : 'Aqar helps landlords and agencies in Uganda track rent, manage leases and repairs, and prepare monthly statements for each owner.'}</p>
         <div class="actions">
-          <DemoButton />
-          <a class="text-link" href={path('demo')}>{fr ? 'Visite guidée' : 'Product tour'}</a>
+          <a class="action text-link" href={path('demo')}>
+            {fr ? 'Visite guidée' : 'Take the product tour'}
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+          </a>
+          <DemoButton lang={lang} />
         </div>
       </div>
-      <div class="building">
-        <Image src={city} alt={fr ? 'Immeubles résidentiels autour d’une cour' : 'Apartment buildings around a shared courtyard'} widths={[480,700,960,1280]} sizes="(max-width: 800px) 94vw, 48vw" loading="eager" fetchpriority="high" quality={83} />
-        <a href={path('demo')+'#properties'}>
-          <span>{fr ? 'Portefeuille de démonstration' : 'Sample portfolio'}<strong>{fr ? '10 biens en gestion' : '10 properties under management'}</strong></span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
+      <a class="portfolio" href={path('demo')+'#properties'}>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V3h10v18 M15 9h5v12 M8 7h1m2 0h1M8 11h1m2 0h1M8 15h1m2 0h1"/></svg>
+        <span>{fr ? 'Portefeuille de démonstration' : 'Sample portfolio'}<strong>{fr ? '10 biens en gestion' : '10 properties under management'}</strong></span>
+        <span aria-hidden="true">→</span>
+      </a>
     </div>
   </section>
 
-  <section class="frame section worklist">
+  <section class="frame section worklist tasks">
     <div>
+      <p class="eyebrow">{fr ? 'Aqar en pratique' : 'Aqar in action'}</p>
       <h2>{fr ? 'Par où commencer ce matin ?' : 'What needs attention today?'}</h2>
       <p>{fr ? 'Ouvrez le dossier qui vous intéresse pour voir comment l’équipe le traite dans Aqar.' : 'Pick a task to see how it looks in Aqar, using records from a sample portfolio.'}</p>
       <a class="text-link" href={path('features')}>{fr ? 'Toutes les fonctionnalités' : 'Explore all features'} →</a>
     </div>
     <ul>
-      {[1,2,3,5].map(i => <li><a href={path('demo')+'#'+tour[i].id}><span>{tour[i][lang][1]}</span><span aria-hidden="true">→</span></a></li>)}
+      {tasks.map(({step,icon}) => <li>
+        <a href={path('demo')+'#'+step.id}>
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d={icon}/></svg>
+          <span>{step[lang][1]}</span><span aria-hidden="true">→</span>
+        </a>
+      </li>)}
     </ul>
   </section>
 

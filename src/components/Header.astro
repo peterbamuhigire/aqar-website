@@ -1,6 +1,7 @@
 ---
 import { getLocalizedPath, getPageKeyFromPath, getAlternateLang, type Language } from '../utils/i18n';
 import DemoButton from './DemoButton.astro';
+import Brand from './Brand.astro';
 interface Props { lang: Language }
 const { lang } = Astro.props;
 const fr = lang === 'fr';
@@ -17,12 +18,15 @@ const links = [
 <header class="mast">
   <a class="skip-link" href="#main-content">{fr ? 'Aller au contenu' : 'Skip to content'}</a>
   <div class="frame topbar">
-    <a class="brand" href={getLocalizedPath('',lang)} aria-label={fr ? 'Aqar, accueil' : 'Aqar home'}><img src="/favicon.svg" width="36" height="36" alt="" />Aqar</a>
+    <Brand lang={lang} />
     <nav id="primary" aria-label={fr ? 'Navigation principale' : 'Main navigation'}>
       {links.map(([path,label]) => <a href={getLocalizedPath(path,lang)} aria-current={key === path ? 'page' : undefined}>{label}</a>)}
     </nav>
-    <a class="switch" href={getLocalizedPath(key,other)} lang={other} hreflang={other}><span>{fr ? 'English' : 'Français'}</span><abbr title={fr ? 'English' : 'Français'}>{other.toUpperCase()}</abbr></a>
-    <DemoButton />
+    <a class="switch" href={getLocalizedPath(key,other)} lang={other} hreflang={other} aria-label={fr ? 'English' : 'Français'}>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
+      <span>{fr ? 'English' : 'Français'}</span><abbr title={fr ? 'English' : 'Français'}>{other.toUpperCase()}</abbr>
+    </a>
+    <DemoButton lang={lang} compact />
     <button hidden type="button" aria-controls="primary" aria-expanded="false" aria-label={fr ? 'Menu principal' : 'Main menu'}>
       <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
     </button>
@@ -45,6 +49,12 @@ const links = [
     expand(nav.hidden);
     if (!nav.hidden) nav.querySelector('a')?.focus();
   };
+  document.addEventListener('click', event => {
+    if (small.matches && !nav.hidden && !mast.contains(event.target)) expand(false);
+  });
+  mast.addEventListener('focusout', event => {
+    if (small.matches && !nav.hidden && event.relatedTarget && !mast.contains(event.relatedTarget)) expand(false);
+  });
   mast.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !toggle.hidden && !nav.hidden) {
       expand(false);

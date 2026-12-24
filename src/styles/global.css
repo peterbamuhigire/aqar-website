@@ -4,35 +4,13 @@
 @import '@fontsource/source-sans-3/latin-400.css';
 @import '@fontsource/source-sans-3/latin-600.css';
 
-/* ------------------------------------------------
-   Tailwind v4 Theme — Kampala Dusk palette
-   ------------------------------------------------ */
+/* Aqar Property */
 @theme {
-  /* Primary — Deep Teal (centered on #0D7377) */
-  --color-primary-50: #e6f5f5;
-  --color-primary-100: #b3e2e3;
-  --color-primary-200: #80cfd1;
-  --color-primary-300: #4dbcbf;
-  --color-primary-400: #26acb0;
-  --color-primary-500: #0d9498;
-  --color-primary-600: #0d7377;
-  --color-primary-700: #0a5c5f;
-  --color-primary-800: #074547;
-  --color-primary-900: #042e2f;
-  --color-primary-950: #021a1b;
-
-  /* Secondary — Warm Amber (centered on #E8913A) */
-  --color-secondary-50: #fef4e8;
-  --color-secondary-100: #fce0bb;
-  --color-secondary-200: #f9cc8e;
-  --color-secondary-300: #f6b861;
-  --color-secondary-400: #f2a44d;
-  --color-secondary-500: #e8913a;
-  --color-secondary-600: #d47e2e;
-  --color-secondary-700: #b56823;
-  --color-secondary-800: #955219;
-  --color-secondary-900: #6b3b11;
-  --color-secondary-950: #42240a;
+  --color-primary-200: #c7d9e9;
+  --color-primary-600: #184e7a;
+  --color-primary-700: #123b60;
+  --color-primary-800: #031c37;
+  --color-secondary-300: #ffbd42;
 
   /* Charcoal (dark) */
   --color-charcoal: #1A1F2E;
@@ -82,10 +60,10 @@
   --transition-slow: 400ms ease-out;
   --transition-emphasis: 600ms ease-out;
   /* Two-layer shadow system */
-  --shadow-sm: 0 1px 2px rgba(13, 115, 119, 0.06), 0 1px 3px rgba(0, 0, 0, 0.08);
-  --shadow-md: 0 2px 4px rgba(13, 115, 119, 0.08), 0 4px 12px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 4px 8px rgba(13, 115, 119, 0.1), 0 8px 24px rgba(0, 0, 0, 0.12);
-  --shadow-xl: 0 8px 16px rgba(13, 115, 119, 0.1), 0 16px 48px rgba(0, 0, 0, 0.15);
+  --shadow-sm: 0 1px 2px rgba(3, 28, 55, 0.06), 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 2px 4px rgba(3, 28, 55, 0.08), 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 4px 8px rgba(3, 28, 55, 0.1), 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-xl: 0 8px 16px rgba(3, 28, 55, 0.1), 0 16px 48px rgba(0, 0, 0, 0.15);
 }
 
 /* ------------------------------------------------
@@ -98,7 +76,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     font-family: var(--font-body);
-    font-size: 16px;
+    font-size: 100%;
     line-height: 1.6;
   }
 

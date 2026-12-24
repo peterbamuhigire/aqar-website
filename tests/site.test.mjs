@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { load } from 'cheerio';
+import sharp from 'sharp';
 
 const site = 'https://aqarproperty.co.uk';
 const read = name => readFileSync('dist/' + name,'utf8');
@@ -9,6 +10,36 @@ const files = readdirSync('dist',{recursive:true}).map(f => f.replaceAll('\\','/
 const pages = new Map(files.filter(f => /^(en|fr)\/.*index\.html$/.test(f)).map(f =>
   [site + '/' + f.slice(0,-10),load(read(f))]));
 const sitemap = load(read('sitemap-0.xml'),{xml:true});
+
+test('Official Aqar artwork is used for navigation, browser icons, sharing and structured data',async()=>{
+  const logo = site + '/brand/aqar-square.png';
+  for (const [url,$] of pages) {
+    const lang = $('html').attr('lang');
+    for (const [area,src] of [['.mast','/brand/aqar.png'],['.foot','/brand/aqar-reversed.png']]) {
+      const brand = $(area+' .brand');
+      assert.equal(brand.attr('href'),'/'+lang+'/',url);
+      assert.equal(brand.find('img').attr('src'),src,url);
+      assert.match(brand.attr('aria-label'),/Aqar Property/,url);
+    }
+    const schemas = $('script[type="application/ld+json"]').toArray().map(el=>JSON.parse($(el).text()));
+    assert.equal(schemas.find(s=>s['@type']==='Organization')?.logo,logo,url);
+    const article = schemas.find(s=>s['@type']==='BlogPosting');
+    if (article) assert.equal(article.publisher.logo.url,logo,url);
+    else assert.equal($('meta[property="og:image"]').attr('content'),site+(lang==='fr'?'/og-fr.jpg':'/og-default.jpg'),url);
+  }
+  for (const $ of [...pages.values(),load(read('index.html')),load(read('404.html'))]) {
+    assert.equal($('link[rel="apple-touch-icon"]').attr('href'),'/apple-touch-icon.png');
+    assert.equal($('link[rel="icon"][type="image/png"]').attr('href'),'/favicon.png');
+    assert.ok($('link[rel="icon"][href="/favicon.ico"]').length);
+    assert.doesNotMatch($.html(),/favicon\.svg/);
+  }
+  assert.equal(readFileSync('dist/favicon.ico').readUInt16LE(4),3);
+  for (const [path,w,h] of [['brand/aqar-square.png',512,512],['favicon.png',48,48],
+    ['apple-touch-icon.png',180,180],['og-default.jpg',1200,630],['og-fr.jpg',1200,630]]) {
+    const {width,height} = await sharp('dist/'+path).metadata();
+    assert.deepEqual([width,height],[w,h],path);
+  }
+});
 
 test('Each English and French page has a canonical URL and a reciprocal translation',()=>{
   assert.equal(pages.size,22);
@@ -62,7 +93,10 @@ test('Page links, fragments, images and scripts resolve without the retired appl
 });
 
 test('Tour and contact journeys are present in both languages without JavaScript',()=>{
+  const root = load(read('index.html'));
+  assert.equal(root('meta[http-equiv="refresh"]').length,0);
   for(const lang of ['en','fr']) {
+    assert.ok(root('a[href="/'+lang+'/"]').length);
     const base = site+'/'+lang+'/';
     const home = pages.get(base), tour = pages.get(base+'demo/'), contact = pages.get(base+'contact/');
     assert.equal(home('.opening .demo-button').attr('href'),'https://demo.aqarproperty.co.uk/');
@@ -70,6 +104,13 @@ test('Tour and contact journeys are present in both languages without JavaScript
     assert.equal(tour('.stop').length,6);
     assert.equal(tour('.stop .zoom img').length,6);
     assert.equal(tour('.stop[hidden]').length,0);
+    const stops = tour('.stop').toArray().map(el=>tour(el).attr('id'));
+    assert.equal(home('.portfolio').attr('href'),'/'+lang+'/demo/#properties');
+    assert.equal(home('.tasks li a').length,4);
+    stops.forEach((id,i)=>{
+      const links = tour('#'+id+' .step-links a').toArray().map(el=>tour(el).attr('href'));
+      assert.deepEqual(links,[stops[i-1],stops[i+1]].filter(Boolean).map(s=>'#'+s));
+    });
     assert.equal(tour('.consult a').attr('href'),'/'+lang+'/contact/');
     assert.ok(contact('a[href="mailto:info@aqarproperty.co.uk"]').length);
     assert.ok(contact('a[href="https://wa.me/256784464178"]').length);

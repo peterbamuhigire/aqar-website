@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import SiteIcons from '../components/SiteIcons.astro';
 ---
 
 <!doctype html>
@@ -10,11 +11,12 @@ import '../styles/global.css';
     <title>Page Not Found | AQAR Property Management</title>
     <meta name="description" content="The page you are looking for does not exist. Return to AQAR Property Management." />
     <meta name="robots" content="noindex, nofollow" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <SiteIcons />
   </head>
-  <body class="bg-surface text-neutral-800 font-body min-h-screen flex flex-col items-center justify-center px-4">
+  <body class="bg-white text-neutral-800 font-body min-h-screen flex flex-col items-center justify-center p-4">
     <main id="main-content" class="text-center max-w-lg">
-      <p class="text-8xl font-display font-extrabold text-primary-600">404</p>
+      <img class="mx-auto mb-8 w-56" src="/brand/aqar.png" width="708" height="203" alt="Aqar Property" />
+      <p class="text-7xl font-display font-bold text-primary-600">404</p>
       <h1 class="mt-4 font-display text-3xl font-bold text-charcoal">Page Not Found</h1>
       <p class="mt-4 text-lg text-neutral-600 leading-relaxed">
         The page you are looking for does not exist or has been moved.
@@ -28,6 +30,7 @@ import '../styles/global.css';
         </a>
         <a
           href="/fr/"
+          lang="fr"
           class="inline-flex items-center justify-center rounded-lg bg-charcoal px-8 py-3.5 text-base font-bold text-white shadow-lg hover:bg-neutral-700"
         >
           Page d'accueil en français

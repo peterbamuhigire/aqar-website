@@ -1,1 +1,10 @@
-<a class="action demo-button" href="https://demo.aqarproperty.co.uk/">DEMO</a>
+---
+import type { Language } from '../utils/i18n';
+interface Props { lang: Language; compact?: boolean }
+const { lang, compact = false } = Astro.props;
+const label = lang === 'fr' ? 'Démo en ligne' : 'Live demo';
+---
+<a class="action demo-button" href="https://demo.aqarproperty.co.uk/">
+  {compact ? 'DEMO' : label}
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a>

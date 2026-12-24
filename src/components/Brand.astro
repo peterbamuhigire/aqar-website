@@ -1,0 +1,13 @@
+---
+import { getLocalizedPath, type Language } from '../utils/i18n';
+
+interface Props { lang: Language; reversed?: boolean }
+const { lang, reversed = false } = Astro.props;
+---
+<a class="brand" href={getLocalizedPath('', lang)} aria-label={lang === 'fr' ? 'Aqar Property, accueil' : 'Aqar Property home'}>
+  <img
+    src={reversed ? '/brand/aqar-reversed.png' : '/brand/aqar.png'}
+    width="708" height="203" alt="Aqar Property"
+    loading={reversed ? 'lazy' : 'eager'}
+  />
+</a>

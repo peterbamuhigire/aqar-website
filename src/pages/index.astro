@@ -1,4 +1,6 @@
 ---
+import SiteIcons from '../components/SiteIcons.astro';
+import '../styles/global.css';
 ---
 
 <html lang="en">
@@ -6,6 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, follow" />
+    <SiteIcons />
     <title>AQAR Property Management | Choose your language</title>
     <meta name="description" content="AQAR property management software. Continue to the English site or the French site." />
     <script is:inline>
@@ -15,14 +18,14 @@
         window.location.replace(dest);
       })();
     </script>
-    <noscript>
-      <meta http-equiv="refresh" content="0;url=/en/" />
-    </noscript>
   </head>
   <body>
-    <main>
-      <h1>AQAR Property Management</h1>
-      <p><a href="/en/">Continue in English</a> | <a href="/fr/" lang="fr">Continuer en français</a></p>
+    <main class="min-h-screen flex flex-col items-center justify-center gap-6 p-4">
+      <h1><img src="/brand/aqar.png" width="236" height="68" alt="Aqar Property" /></h1>
+      <p class="flex flex-wrap justify-center gap-x-6 text-lg text-primary-800 underline underline-offset-4">
+        <a class="py-3" href="/en/">Continue in English</a>
+        <a class="py-3" href="/fr/" lang="fr">Continuer en français</a>
+      </p>
     </main>
   </body>
 </html>

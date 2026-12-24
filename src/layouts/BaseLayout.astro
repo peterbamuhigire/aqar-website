@@ -5,6 +5,7 @@ import '../styles/global.css';
 import '../styles/site.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import SiteIcons from '../components/SiteIcons.astro';
 
 interface Props {
   lang: Language;
@@ -29,6 +30,10 @@ const siteUrl = 'https://aqarproperty.co.uk';
 const canonicalUrl = new URL(getHrefLangPath(lang, pageKey), siteUrl).href;
 const ogImageUrl = ogImage ? new URL(ogImage, siteUrl).href : new URL(lang === 'fr' ? '/og-fr.jpg' : '/og-default.jpg', siteUrl).href;
 const locale = lang === 'en' ? 'en-GB' : 'fr-FR';
+const brandLogo = new URL('/brand/aqar-square.png', siteUrl).href;
+const imageAlt = ogImage ? title : lang === 'fr'
+  ? 'Aqar Property, logiciel de gestion locative en Ouganda'
+  : 'Aqar Property, property management software for Uganda';
 
 const organizationSchema = {
   '@context': 'https://schema.org',
@@ -36,7 +41,7 @@ const organizationSchema = {
   name: 'Aqar Property Management',
   alternateName: 'Aqar',
   url: siteUrl,
-  logo: `${siteUrl}/favicon.svg`,
+  logo: brandLogo,
   description: lang === 'en'
     ? 'Property management software for landlords and agencies in Uganda, developed by Chwezi Core Systems Limited.'
     : 'Logiciel de gestion locative pour les propriétaires et les agences en Ouganda, développé par Chwezi Core Systems Limited.',
@@ -68,6 +73,7 @@ const softwareSchema = {
   '@type': ['SoftwareApplication', 'WebApplication'],
   name: 'Aqar Property Management',
   applicationCategory: 'BusinessApplication',
+  image: brandLogo,
   operatingSystem: 'Web browser',
   description: lang === 'en'
     ? 'Cloud-based property management software for landlords, property managers, accountants, tenants, and platform administrators.'
@@ -89,16 +95,15 @@ const softwareSchema = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#103d39" />
+    <SiteIcons />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalUrl} />
 
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:alt" content={title} />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta property="og:locale" content={ogLocales[lang]} />
     <meta property="og:type" content={articleData ? 'article' : 'website'} />
     <meta property="og:url" content={canonicalUrl} />
@@ -107,7 +112,7 @@ const softwareSchema = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
-    <meta name="twitter:image:alt" content={title} />
+    <meta name="twitter:image:alt" content={imageAlt} />
 
     {languages.map((l) => (
       <link rel="alternate" hreflang={l} href={new URL(getHrefLangPath(l, pageKey), siteUrl).href} />
@@ -136,7 +141,7 @@ const softwareSchema = {
           name: 'Aqar Property Management',
           logo: {
             '@type': 'ImageObject',
-            url: `${siteUrl}/favicon.svg`,
+            url: brandLogo,
           },
         },
         datePublished: articleData.date,
